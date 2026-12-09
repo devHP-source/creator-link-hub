@@ -4,12 +4,14 @@
   --color-apricot: #f6b27a; /* accent, rationed: live count, focus rings, hover glows, badges */
   --color-cream: #f5ede6; /* pill/card background, body text on dark */
   --color-ink: #1a0a0b; /* text on cream */
+  --color-ink-muted: #6b5a57; /* disabled label/icon on cream, 5.62:1; full ink under more contrast */
   --color-skeleton: rgba(245, 237, 230, 0.12);
   --color-skeleton-highlight: rgba(245, 237, 230, 0.08); /* shimmer band over the skeleton */
   --color-glow-oxblood: rgba(74, 15, 20, 0.7); /* soft radial glow at the top of the page */
   --color-vignette: rgba(0, 0, 0, 0.85); /* top and bottom edges of the background */
   --color-glass: rgba(20, 8, 9, 0.72); /* modal and carousel arrows */
   --color-glass-solid: #140809; /* glass fallback under reduced transparency */
+  --color-avatar-ring: rgba(245, 237, 230, 0.3); /* cream at 30%: decorative, not a focus ring */
 
 
   --font-family-base:
@@ -38,6 +40,9 @@
   --page-padding-x: var(--space-5);
   
   --bp-desktop: 1024px;
+  /* Reference only (CSS can't read custom properties in @container conditions): pill content
+     width, in the pill's own em, below which a status badge moves to a second row. */
+  --cq-pill-stack: 17em;
 
   --touch-target: 44px;
   --pill-height: 56px;
@@ -58,15 +63,16 @@
   --radius-card: 28px;
   --radius-modal: 24px;
 
-  --shadow-glow-apricot: 0 0 0 2px var(--color-apricot), 0 8px 24px rgba(246, 178, 122, 0.35);
+  /* Soft glow only, for hover and focus: no 0 0 0 2px ring (it doubles the focus outline). */
+  --shadow-glow-apricot: 0 8px 24px rgba(246, 178, 122, 0.35);
   --blur-glass: 24px;
-  --opacity-disabled: 0.55;
   --opacity-secondary: 0.7;
   --focus-ring-width: 2px;
   --focus-ring-offset: 3px;
   --scale-hover: 1.02;
   --scale-active: 0.98;
   --border-width-contrast: 0px; /* 2px under prefers-contrast: more */
+  --border-width-forced: 1px; /* pill outline under forced-colors: active */
 
   --bg-image-scale: 1.3;
   --bg-image-blur: 40px; /* lower this first if scrolling stutters on a real phone */
@@ -103,7 +109,7 @@
 
 @media (prefers-contrast: more) {
   :root {
-    --opacity-disabled: 0.75;
+    --color-ink-muted: var(--color-ink);
     --border-width-contrast: 2px;
     --shadow-glow-apricot: none; /* components show a solid outline instead */
   }

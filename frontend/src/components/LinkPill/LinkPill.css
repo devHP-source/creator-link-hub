@@ -1,21 +1,7 @@
-/*
- * Motion note: the reveal animates `translate` and hover/press animate `scale`.
- * They are separate properties, so the finished reveal never blocks the hover scale.
- */
-
 .link-pill {
-  display: grid;
-  /*
-   * Side columns are always equal: a fixed minimum (the icon size) replaces the content-based
-   * minimum of plain 1fr, so the label stays centered whether the right side holds the chevron
-   * or a badge. A badge wider than its column wraps (see StatusBadge.css).
-   */
-  grid-template-columns:
-    minmax(var(--icon-size-pill), 1fr)
-    auto
-    minmax(var(--icon-size-pill), 1fr);
+  container: link-pill / inline-size;
+  display: flex;
   align-items: center;
-  gap: var(--space-3);
   width: 100%;
   min-height: var(--pill-height); /* min, not fixed: text can grow at 200% zoom */
   padding: var(--space-2) var(--space-5);
@@ -38,7 +24,7 @@
   animation-delay: calc(var(--reveal-index, 0) * var(--stagger-reveal));
 }
 
-/* Animates from hidden to the pill's own styles, so the disabled opacity is respected. */
+
 @keyframes link-pill-reveal {
   from {
     opacity: 0;
@@ -46,7 +32,20 @@
   }
 }
 
+.link-pill__body {
+  display: grid;
+  flex: 1;
+  grid-template-columns:
+    minmax(var(--icon-size-pill), 1fr)
+    auto
+    minmax(var(--icon-size-pill), 1fr);
+  grid-template-areas: 'icon label end';
+  align-items: center;
+  gap: var(--space-3);
+}
+
 .link-pill__icon {
+  grid-area: icon;
   justify-self: start;
   width: var(--icon-size-pill);
   height: var(--icon-size-pill);
@@ -56,10 +55,12 @@
 }
 
 .link-pill__label {
+  grid-area: label;
   min-width: 0;
 }
 
 .link-pill__end {
+  grid-area: end;
   display: flex;
   justify-self: end;
   align-items: center;
@@ -70,7 +71,20 @@
   height: var(--icon-size-pill);
 }
 
-/* Interactive states (enabled pills only) */
+
+@container link-pill (max-width: 17em) {
+  .link-pill--with-badge .link-pill__body {
+    grid-template-areas:
+      'icon label .'
+      'end end end';
+    row-gap: var(--space-1);
+  }
+
+  .link-pill--with-badge .link-pill__end {
+    justify-self: center;
+  }
+}
+
 
 @media (hover: hover) {
   .link-pill:not(.link-pill--disabled):hover {
@@ -88,15 +102,13 @@
   scale: var(--scale-active);
 }
 
-/* Disabled (e.g. Discord full / coming soon): dimmed, inert, still focusable. */
 
 .link-pill--disabled {
-  opacity: var(--opacity-disabled);
+  color: var(--color-ink-muted);
   cursor: default;
 }
 
 /* Accessibility media queries (tokens handle durations, scales and opacity). */
-
 @media (prefers-reduced-motion: reduce) {
   .link-pill {
     animation: none;
@@ -113,6 +125,10 @@
 }
 
 @media (forced-colors: active) {
+  .link-pill {
+    border: var(--border-width-forced) solid CanvasText;
+  }
+
   .link-pill__icon {
     forced-color-adjust: none;
     background-color: CanvasText;

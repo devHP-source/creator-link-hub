@@ -11,7 +11,7 @@
   height: var(--avatar-size-mobile);
   aspect-ratio: 1;
   object-fit: cover;
-  border: var(--avatar-ring-width) solid var(--color-apricot);
+  border: var(--avatar-ring-width) solid var(--color-avatar-ring);
   border-radius: 50%;
 }
 

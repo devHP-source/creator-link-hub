@@ -5,11 +5,6 @@
   font-size: var(--font-size-small);
 }
 
-.language-toggle__divider {
-  color: var(--color-cream);
-  opacity: var(--opacity-secondary);
-}
-
 .language-toggle__button {
   min-width: var(--touch-target);
   min-height: var(--touch-target);

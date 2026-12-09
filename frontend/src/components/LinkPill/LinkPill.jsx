@@ -37,7 +37,7 @@ export default function LinkPill({ platform, revealIndex = 0, disabled = false, 
   const isDisabled = disabled || !platform.url;
 
   const content = (
-    <>
+    <span className="link-pill__body">
       <span
         className="link-pill__icon"
         style={iconUrl ? { '--icon-url': `url("${iconUrl}")` } : undefined}
@@ -50,16 +50,17 @@ export default function LinkPill({ platform, revealIndex = 0, disabled = false, 
       <span className="link-pill__end">
         {badge ? <StatusBadge>{badge}</StatusBadge> : <Chevron />}
       </span>
-    </>
+    </span>
   );
 
   const style = { '--reveal-index': revealIndex };
+  const badgeModifier = badge ? ' link-pill--with-badge' : '';
 
   if (isDisabled) {
     return (
       <button
         type="button"
-        className="link-pill link-pill--disabled"
+        className={`link-pill link-pill--disabled${badgeModifier}`}
         style={style}
         aria-disabled="true"
       >
@@ -70,7 +71,7 @@ export default function LinkPill({ platform, revealIndex = 0, disabled = false, 
 
   return (
     <a
-      className="link-pill"
+      className={`link-pill${badgeModifier}`}
       style={style}
       href={platform.url}
       target="_blank"

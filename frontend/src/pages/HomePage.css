@@ -7,7 +7,6 @@
   padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
 }
 
-/* Pushes the footer to the bottom on tall screens. */
 .home-page__main {
   flex: 1;
 }
