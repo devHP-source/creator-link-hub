@@ -7,11 +7,6 @@
   pointer-events: none;
 }
 
-/*
- * Layer 1: the logo, blurred in CSS. Scaled up so the soft blurred edges stay off-screen.
- * Performance: own compositing layer, never animated or transitioned,
- * no background-attachment: fixed (broken on iOS). If scrolling stutters, lower the blur first.
- */
 .background__image {
   width: 100%;
   height: 100%;

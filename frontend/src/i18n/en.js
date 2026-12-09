@@ -8,4 +8,7 @@ export const en = {
   status: {
     comingSoon: 'Coming Soon',
   },
+  youtube: {
+    subscribers: 'subscribers',
+  },
 };

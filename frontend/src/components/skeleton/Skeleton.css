@@ -20,6 +20,24 @@
   border-radius: var(--radius-pill);
 }
 
+
+.skeleton--count {
+  display: inline-block;
+  width: var(--skeleton-count-width);
+  height: var(--skeleton-count-height);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-skeleton-on-cream);
+}
+
+.skeleton--count::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-skeleton-highlight-on-cream),
+    transparent
+  );
+}
+
 @keyframes skeleton-shimmer {
   to {
     translate: 100% 0;

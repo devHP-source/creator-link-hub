@@ -1,0 +1,34 @@
+.subscriber-count {
+  display: inline-flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+}
+
+.subscriber-count__value {
+  display: inline-flex;
+  line-height: var(--count-line-height);
+}
+
+.subscriber-count__digit {
+  display: inline-block;
+  height: var(--count-line-height);
+  overflow: hidden;
+}
+
+.subscriber-count__reel {
+  display: flex;
+  flex-direction: column;
+  translate: 0 calc(var(--digit, 0) * var(--count-line-height) * -1);
+  transition: translate var(--dur-reveal) var(--ease-out);
+}
+
+.subscriber-count__reel-digit {
+  height: var(--count-line-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subscriber-count__reel {
+    transition: none;
+  }
+}

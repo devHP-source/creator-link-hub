@@ -22,7 +22,14 @@ function Chevron() {
 }
 
 // Disabled pills are aria-disabled buttons, so they stay focusable and the badge is announced.
-export default function LinkPill({ platform, revealIndex = 0, disabled = false, badge = null }) {
+// meta: optional element shown after the label, e.g. the live subscriber count.
+export default function LinkPill({
+  platform,
+  revealIndex = 0,
+  disabled = false,
+  badge = null,
+  meta = null,
+}) {
   const { t } = useTranslation();
   const iconUrl = getIconUrl(platform.icon);
   const isDisabled = disabled || !platform.url;
@@ -34,8 +41,16 @@ export default function LinkPill({ platform, revealIndex = 0, disabled = false, 
         style={iconUrl ? { '--icon-url': `url("${iconUrl}")` } : undefined}
         aria-hidden="true"
       />
-      <span className="link-pill__label">
+      <span className={`link-pill__label${meta ? ' link-pill__label--with-meta' : ''}`}>
         {platform.label}
+        {meta && (
+          <>
+            <span className="link-pill__separator" aria-hidden="true">
+              ·
+            </span>
+            {meta}
+          </>
+        )}
         {!isDisabled && <span className="visually-hidden"> {t('linkPill.opensInNewTab')}</span>}
       </span>
       <span className="link-pill__end">

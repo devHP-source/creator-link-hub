@@ -7,6 +7,8 @@
   --color-ink-muted: #6b5a57; /* disabled label/icon on cream, 5.62:1; full ink under more contrast */
   --color-skeleton: rgba(245, 237, 230, 0.12);
   --color-skeleton-highlight: rgba(245, 237, 230, 0.08); /* shimmer band over the skeleton */
+  --color-skeleton-on-cream: rgba(26, 10, 11, 0.12); /* ink at 12%: skeletons inside pills/cards */
+  --color-skeleton-highlight-on-cream: rgba(255, 255, 255, 0.5);
   --color-glow-oxblood: rgba(74, 15, 20, 0.7); /* soft radial glow at the top of the page */
   --color-vignette: rgba(0, 0, 0, 0.85); /* top and bottom edges of the background */
   --color-glass: rgba(20, 8, 9, 0.72); /* modal and carousel arrows */
@@ -56,6 +58,9 @@
   --card-gap: var(--space-5);
   --badge-padding-y: 2px;
   --badge-padding-x: 10px;
+  --count-line-height: 1.2em; /* height of one digit on the subscriber count reel */
+  --skeleton-count-width: 3.2em;
+  --skeleton-count-height: 1em;
   --modal-max-width: 420px;
   --qr-size-default: 360px;
 
