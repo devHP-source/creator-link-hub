@@ -1,0 +1,29 @@
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--color-black);
+}
+
+body {
+  background-color: var(--color-black);
+  color: var(--color-cream);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-apricot);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.page {
+  max-width: var(--column-max-width);
+  margin-inline: auto;
+  padding: var(--space-12) var(--page-padding-x);
+}

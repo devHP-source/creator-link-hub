@@ -1,0 +1,70 @@
+:root {
+  --color-black: #000000; /* page base */
+  --color-oxblood: #4a0f14; /* surfaces, glows, badge background; never text on black (~1.4:1) */
+  --color-apricot: #f6b27a; /* accent, rationed: live count, focus rings, hover glows, badges */
+  --color-cream: #f5ede6; /* pill/card background, body text on dark */
+  --color-ink: #1a0a0b; /* text on cream */
+  --color-skeleton: rgba(245, 237, 230, 0.12);
+  --color-glass: rgba(20, 8, 9, 0.72); /* modal and carousel arrows */
+  --color-glass-solid: #140809; /* glass fallback under reduced transparency */
+
+
+  --font-family-base:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-brand: 1.75rem;
+  --font-size-body: 1.0625rem; /* 17px: pill/card label and body */
+  --font-size-small: 0.8125rem; /* 13px: taglines, footer, hints */
+  --font-size-badge: 0.75rem; /* 12px minimum */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-base: 1.5;
+  --letter-spacing-pill: 0.02em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --column-max-width: 560px;
+  --page-padding-x: var(--space-5);
+  
+  --bp-desktop: 1024px;
+
+  --touch-target: 44px;
+  --pill-height: 56px;
+  --icon-size-pill: 24px;
+  --icon-size-card: 48px;
+  --avatar-size-mobile: 88px;
+  --avatar-size-desktop: 72px;
+  --avatar-ring-width: 2px;
+  --card-width: 260px;
+  --card-height: 340px;
+  --card-gap: var(--space-5);
+  --modal-max-width: 420px;
+  --qr-size-default: 360px;
+
+  --radius-pill: 999px;
+  --radius-card: 28px;
+  --radius-modal: 24px;
+
+  --shadow-glow-apricot: 0 0 0 2px var(--color-apricot), 0 8px 24px rgba(246, 178, 122, 0.35);
+  --blur-glass: 24px;
+  --opacity-disabled: 0.55;
+  --opacity-secondary: 0.7;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+  --scale-hover: 1.02;
+  --scale-active: 0.98;
+
+  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-reveal: 450ms;
+  --stagger-reveal: 40ms;
+}
