@@ -13,9 +13,9 @@
   --color-glass-solid: #140809; /* glass fallback under reduced transparency */
   --color-avatar-ring: rgba(245, 237, 230, 0.3); /* cream at 30%: decorative, not a focus ring */
 
-
   --font-family-base:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
   --font-size-brand: 1.75rem;
   --font-size-body: 1.0625rem; /* 17px: pill/card label and body */
   --font-size-small: 0.8125rem; /* 13px: taglines, footer, hints */
@@ -38,7 +38,7 @@
 
   --column-max-width: 560px;
   --page-padding-x: var(--space-5);
-  
+
   --bp-desktop: 1024px;
   /* Reference only (CSS can't read custom properties in @container conditions): pill content
      width, in the pill's own em, below which a status badge moves to a second row. */
@@ -87,7 +87,6 @@
   --reveal-distance: 12px;
   --dur-shimmer: 1600ms;
 }
-
 
 @media (prefers-reduced-motion: reduce) {
   :root {
