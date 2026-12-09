@@ -1,0 +1,37 @@
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background-color: var(--color-black);
+  pointer-events: none;
+}
+
+/*
+ * Layer 1: the logo, blurred in CSS. Scaled up so the soft blurred edges stay off-screen.
+ * Performance: own compositing layer, never animated or transitioned,
+ * no background-attachment: fixed (broken on iOS). If scrolling stutters, lower the blur first.
+ */
+.background__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translateZ(0);
+  scale: var(--bg-image-scale);
+  filter: blur(var(--bg-image-blur)) brightness(var(--bg-image-brightness));
+}
+
+/* Layer 2: oxblood glow at the top, over a black -> transparent -> black vignette. */
+.background__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%, var(--color-glow-oxblood), transparent 70%),
+    linear-gradient(
+      to bottom,
+      var(--color-vignette) 0%,
+      transparent 30%,
+      transparent 60%,
+      var(--color-vignette) 100%
+    );
+}

@@ -1,0 +1,13 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+}
+
+/* Pushes the footer to the bottom on tall screens. */
+.home-page__main {
+  flex: 1;
+}

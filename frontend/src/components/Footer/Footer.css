@@ -1,0 +1,10 @@
+.footer {
+  text-align: center;
+}
+
+.footer__text {
+  color: var(--color-cream);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  opacity: var(--opacity-secondary);
+}

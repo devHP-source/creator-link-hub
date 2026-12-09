@@ -5,6 +5,9 @@
   --color-cream: #f5ede6; /* pill/card background, body text on dark */
   --color-ink: #1a0a0b; /* text on cream */
   --color-skeleton: rgba(245, 237, 230, 0.12);
+  --color-skeleton-highlight: rgba(245, 237, 230, 0.08); /* shimmer band over the skeleton */
+  --color-glow-oxblood: rgba(74, 15, 20, 0.7); /* soft radial glow at the top of the page */
+  --color-vignette: rgba(0, 0, 0, 0.85); /* top and bottom edges of the background */
   --color-glass: rgba(20, 8, 9, 0.72); /* modal and carousel arrows */
   --color-glass-solid: #140809; /* glass fallback under reduced transparency */
 
@@ -19,6 +22,7 @@
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --line-height-base: 1.5;
+  --line-height-tight: 1.2;
   --letter-spacing-pill: 0.02em;
 
   --space-1: 4px;
@@ -45,6 +49,8 @@
   --card-width: 260px;
   --card-height: 340px;
   --card-gap: var(--space-5);
+  --badge-padding-y: 2px;
+  --badge-padding-x: 10px;
   --modal-max-width: 420px;
   --qr-size-default: 360px;
 
@@ -60,6 +66,11 @@
   --focus-ring-offset: 3px;
   --scale-hover: 1.02;
   --scale-active: 0.98;
+  --border-width-contrast: 0px; /* 2px under prefers-contrast: more */
+
+  --bg-image-scale: 1.3;
+  --bg-image-blur: 40px; /* lower this first if scrolling stutters on a real phone */
+  --bg-image-brightness: 0.6;
 
   --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -67,4 +78,33 @@
   --dur-base: 250ms;
   --dur-reveal: 450ms;
   --stagger-reveal: 40ms;
+  --reveal-distance: 12px;
+  --dur-shimmer: 1600ms;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-reveal: 0ms;
+    --stagger-reveal: 0ms;
+    --reveal-distance: 0px;
+    --scale-hover: 1;
+    --scale-active: 1;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --color-glass: var(--color-glass-solid);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --opacity-disabled: 0.75;
+    --border-width-contrast: 2px;
+    --shadow-glow-apricot: none; /* components show a solid outline instead */
+  }
 }

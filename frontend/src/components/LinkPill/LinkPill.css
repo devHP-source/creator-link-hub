@@ -1,0 +1,120 @@
+/*
+ * Motion note: the reveal animates `translate` and hover/press animate `scale`.
+ * They are separate properties, so the finished reveal never blocks the hover scale.
+ */
+
+.link-pill {
+  display: grid;
+  /*
+   * Side columns are always equal: a fixed minimum (the icon size) replaces the content-based
+   * minimum of plain 1fr, so the label stays centered whether the right side holds the chevron
+   * or a badge. A badge wider than its column wraps (see StatusBadge.css).
+   */
+  grid-template-columns:
+    minmax(var(--icon-size-pill), 1fr)
+    auto
+    minmax(var(--icon-size-pill), 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--pill-height); /* min, not fixed: text can grow at 200% zoom */
+  padding: var(--space-2) var(--space-5);
+  border: var(--border-width-contrast) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-pill);
+  line-height: var(--line-height-base);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    scale var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-out);
+  animation: link-pill-reveal var(--dur-reveal) var(--ease-out) backwards;
+  animation-delay: calc(var(--reveal-index, 0) * var(--stagger-reveal));
+}
+
+/* Animates from hidden to the pill's own styles, so the disabled opacity is respected. */
+@keyframes link-pill-reveal {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-distance);
+  }
+}
+
+.link-pill__icon {
+  justify-self: start;
+  width: var(--icon-size-pill);
+  height: var(--icon-size-pill);
+  background-color: currentColor;
+  -webkit-mask: var(--icon-url) center / contain no-repeat;
+  mask: var(--icon-url) center / contain no-repeat;
+}
+
+.link-pill__label {
+  min-width: 0;
+}
+
+.link-pill__end {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+}
+
+.link-pill__chevron {
+  width: var(--icon-size-pill);
+  height: var(--icon-size-pill);
+}
+
+/* Interactive states (enabled pills only) */
+
+@media (hover: hover) {
+  .link-pill:not(.link-pill--disabled):hover {
+    box-shadow: var(--shadow-glow-apricot);
+    scale: var(--scale-hover);
+  }
+}
+
+.link-pill:not(.link-pill--disabled):focus-visible {
+  box-shadow: var(--shadow-glow-apricot);
+  scale: var(--scale-hover);
+}
+
+.link-pill:not(.link-pill--disabled):active {
+  scale: var(--scale-active);
+}
+
+/* Disabled (e.g. Discord full / coming soon): dimmed, inert, still focusable. */
+
+.link-pill--disabled {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
+
+/* Accessibility media queries (tokens handle durations, scales and opacity). */
+
+@media (prefers-reduced-motion: reduce) {
+  .link-pill {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* The glow token is `none` under more contrast; show a solid outline on hover instead. */
+@media (prefers-contrast: more) and (hover: hover) {
+  .link-pill:not(.link-pill--disabled):hover {
+    outline: var(--focus-ring-width) solid var(--color-apricot);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+@media (forced-colors: active) {
+  .link-pill__icon {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}

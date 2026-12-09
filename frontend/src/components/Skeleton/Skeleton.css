@@ -1,0 +1,33 @@
+.skeleton {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background-color: var(--color-skeleton);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  translate: -100% 0;
+  background: linear-gradient(90deg, transparent, var(--color-skeleton-highlight), transparent);
+  animation: skeleton-shimmer var(--dur-shimmer) ease-in-out infinite;
+}
+
+.skeleton--pill {
+  width: 100%;
+  height: var(--pill-height);
+  border-radius: var(--radius-pill);
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    translate: 100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    display: none;
+  }
+}

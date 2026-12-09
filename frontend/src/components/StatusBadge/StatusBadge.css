@@ -1,0 +1,17 @@
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--badge-padding-y) var(--badge-padding-x);
+  border: var(--border-width-contrast) solid var(--color-apricot);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-oxblood);
+  color: var(--color-apricot);
+  font-size: var(--font-size-badge);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-base);
+  letter-spacing: normal;
+  text-align: center;
+  /* One line when there is room; wraps (e.g. "Coming / Soon") in a narrow pill column
+     instead of overflowing into the label. */
+  text-wrap: balance;
+}
