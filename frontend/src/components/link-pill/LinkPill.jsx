@@ -1,5 +1,6 @@
 import { getIconUrl } from '../../assets/icons/index.js';
-import StatusBadge from '../StatusBadge/StatusBadge.jsx';
+import { useTranslation } from '../../hooks/useTranslation.js';
+import StatusBadge from '../status-badge/StatusBadge.jsx';
 import './LinkPill.css';
 
 function Chevron() {
@@ -20,19 +21,9 @@ function Chevron() {
   );
 }
 
-/**
- * Full-width pill for one platform: icon left, label centered, chevron (or badge) right.
- * Renders an external link when enabled, or an inert aria-disabled button when disabled,
- * so it stays reachable by keyboard and screen readers hear the badge text.
- *
- * @param {{
- *   platform: import('../../config/site.js').Platform,
- *   revealIndex?: number,
- *   disabled?: boolean,
- *   badge?: string | null
- * }} props
- */
+// Disabled pills are aria-disabled buttons, so they stay focusable and the badge is announced.
 export default function LinkPill({ platform, revealIndex = 0, disabled = false, badge = null }) {
+  const { t } = useTranslation();
   const iconUrl = getIconUrl(platform.icon);
   const isDisabled = disabled || !platform.url;
 
@@ -45,7 +36,7 @@ export default function LinkPill({ platform, revealIndex = 0, disabled = false, 
       />
       <span className="link-pill__label">
         {platform.label}
-        {!isDisabled && <span className="visually-hidden"> (opens in a new tab)</span>}
+        {!isDisabled && <span className="visually-hidden"> {t('linkPill.opensInNewTab')}</span>}
       </span>
       <span className="link-pill__end">
         {badge ? <StatusBadge>{badge}</StatusBadge> : <Chevron />}

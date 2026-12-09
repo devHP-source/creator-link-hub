@@ -5,11 +5,7 @@ import { site } from './src/config/site.js';
 // Must match the backend CORS allowlist origin (http://localhost:5173).
 const DEV_SERVER_PORT = 5173;
 
-/**
- * Fills brand placeholders in index.html from site.js,
- * so brand values live in one place only.
- * @returns {import('vite').Plugin}
- */
+// Fills __BRAND_NAME__ in index.html from site.js, so brand values live in one place.
 function brandHtml() {
   return {
     name: 'brand-html',

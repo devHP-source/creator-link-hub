@@ -1,2 +1,1 @@
-/** Minimum time skeletons stay visible on first load, so the reveal never flashes. */
-export const SKELETON_MIN_MS = 400;
+export const SKELETON_MIN_MS = 400; // Minimum time skeletons stay visible on first load, so the reveal never flashes.

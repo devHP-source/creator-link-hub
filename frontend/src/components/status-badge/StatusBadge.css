@@ -11,7 +11,5 @@
   line-height: var(--line-height-base);
   letter-spacing: normal;
   text-align: center;
-  /* One line when there is room; wraps (e.g. "Coming / Soon") in a narrow pill column
-     instead of overflowing into the label. */
   text-wrap: balance;
 }

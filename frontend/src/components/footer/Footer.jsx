@@ -1,9 +1,6 @@
 import './Footer.css';
 
-/**
- * Copyright line. The "Privacy & Cookies" link is added with the /privacy page (Phase 8).
- * @param {{ brandName: string }} props
- */
+// The "Privacy & Cookies" link is added with the /privacy page (Phase 8).
 export default function Footer({ brandName }) {
   const year = new Date().getFullYear();
 

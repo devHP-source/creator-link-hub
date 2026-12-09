@@ -1,8 +1,8 @@
 import { site } from '../config/site.js';
-import Background from '../components/Background/Background.jsx';
-import Header from '../components/Header/Header.jsx';
-import LinkList from '../components/LinkList/LinkList.jsx';
-import Footer from '../components/Footer/Footer.jsx';
+import Background from '../components/background/Background.jsx';
+import Header from '../components/header/Header.jsx';
+import LinkList from '../components/link-list/LinkList.jsx';
+import Footer from '../components/footer/Footer.jsx';
 import './HomePage.css';
 
 export default function HomePage() {
