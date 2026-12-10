@@ -28,23 +28,20 @@ app.set('trust proxy', 1); // Render sits behind one proxy; needed for the real 
 app.use(helmet());
 app.use(cors({ origin: allowedOrigins, methods: ['GET', 'POST'] }));
 
-// Health is mounted before the limiter so Render's health checks are never throttled.
 app.use('/api/health', healthRouter);
 app.use('/api', globalLimiter);
 app.use('/api/youtube', youtubeRouter);
 
-// Unknown routes: JSON 404 instead of Express's default HTML page.
 app.use((req, res) => {
   res.status(404).json({ error: 'Not found' });
 });
 
-// Never send stack traces or upstream details to the client.
-app.use((err, req, res, next) => {
+app.use((err, req, res, next) => { // Never send stack traces or upstream details to the client.
   console.error(err);
   res.status(500).json({ error: 'Internal server error' });
 });
 
 app.listen(env.port, (error) => {
   if (error) throw error;
-  console.log(`Server listening on http://localhost:${env.port}`);
+  console.log(`Server listening on port ${env.port} (${env.nodeEnv})`);
 });
