@@ -109,8 +109,12 @@
 }
 
 .link-pill--disabled {
-  color: var(--color-ink-muted);
   cursor: default;
+}
+
+/* Solid muted token instead of opacity, so contrast stays predictable; the badge keeps full strength. */
+.link-pill--muted {
+  color: var(--color-ink-muted);
 }
 
 /* Accessibility media queries (tokens handle durations, scales and opacity). */

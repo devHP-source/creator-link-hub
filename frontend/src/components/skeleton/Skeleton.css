@@ -20,7 +20,6 @@
   border-radius: var(--radius-pill);
 }
 
-
 .skeleton--count {
   display: inline-block;
   width: var(--skeleton-count-width);
@@ -29,7 +28,18 @@
   background-color: var(--color-skeleton-on-cream);
 }
 
-.skeleton--count::after {
+/* Status badge placeholder inside a pill or card (on cream). */
+.skeleton--badge {
+  display: inline-block;
+  width: var(--skeleton-badge-width);
+  height: var(--skeleton-badge-height);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-badge);
+  background-color: var(--color-skeleton-on-cream);
+}
+
+.skeleton--count::after,
+.skeleton--badge::after {
   background: linear-gradient(
     90deg,
     transparent,

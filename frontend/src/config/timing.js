@@ -4,3 +4,10 @@ export const YOUTUBE_POLL_MS = 60 * 1000; // live count refresh while the tab is
 export const STATS_FALLBACK_AFTER_MS = 8 * 1000; // show the configured fallback count after this long without an answer
 export const STATS_RETRY_MS = 5 * 1000; // retry cadence until the first answer (Render cold start)
 export const STATS_REQUEST_TIMEOUT_MS = 10 * 1000;
+
+export const DISCORD_STATUS_RETRY_MS = 5 * 1000; // retry cadence until the status first answers
+export const DISCORD_STATUS_REQUEST_TIMEOUT_MS = 10 * 1000;
+export const DISCORD_WAKING_HINT_MS = 3 * 1000; // verify still pending after this: "waking up" text
+export const DISCORD_VERIFY_TIMEOUT_MS = 60 * 1000; // one attempt; covers a Render cold start
+export const DISCORD_VERIFY_RETRY_MS = 5 * 1000; // pause between attempts while the server wakes
+export const DISCORD_VERIFY_GIVE_UP_MS = 90 * 1000; // total time before showing the failed state

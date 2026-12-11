@@ -8,15 +8,39 @@ export class ApiError extends Error {
   }
 }
 
-export async function getJson(path, { signal } = {}) {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    headers: { Accept: 'application/json' },
-    signal,
-  });
+async function request(path, init) {
+  const response = await fetch(`${API_BASE_URL}${path}`, init);
   if (!response.ok) throw new ApiError(response.status);
   return response.json();
 }
 
+export function getJson(path, { signal } = {}) {
+  return request(path, { headers: { Accept: 'application/json' }, signal });
+}
+
+export function postJson(path, body, { signal } = {}) {
+  return request(path, {
+    method: 'POST',
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal,
+  });
+}
+
 export function fetchYouTubeStats(signal) {
   return getJson('/api/youtube/stats', { signal });
+}
+
+export function fetchDiscordStatus(signal) {
+  return getJson('/api/discord/status', { signal });
+}
+
+// Resolves to { inviteUrl } once the server has checked the Turnstile token.
+export function verifyDiscord(token, signal) {
+  return postJson('/api/discord/verify', { token }, { signal });
+}
+
+// Fire-and-forget request that wakes a sleeping server (Render cold start).
+export function wakeServer() {
+  fetch(`${API_BASE_URL}/api/health`).catch(() => {});
 }

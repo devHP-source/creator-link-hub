@@ -22,7 +22,7 @@ export function LanguageProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ language, setLanguage, t: (key) => translate(language, key) }),
+    () => ({ language, setLanguage, t: (key, params) => translate(language, key, params) }),
     [language, setLanguage],
   );
 

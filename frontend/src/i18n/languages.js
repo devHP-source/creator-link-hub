@@ -47,7 +47,17 @@ function lookup(dictionary, key) {
   return typeof value === 'string' ? value : undefined;
 }
 
+// Replaces {name} placeholders; unknown placeholders stay visible so they are easy to spot.
+function interpolate(text, params) {
+  if (!params) return text;
+  return text.replace(/\{(\w+)\}/g, (match, name) =>
+    Object.hasOwn(params, name) ? String(params[name]) : match,
+  );
+}
+
 // Falls back to English, then to the key itself, so a missing string never breaks the page.
-export function translate(code, key) {
-  return lookup(dictionaries[code], key) ?? lookup(dictionaries[DEFAULT_LANGUAGE], key) ?? key;
+export function translate(code, key, params) {
+  const text =
+    lookup(dictionaries[code], key) ?? lookup(dictionaries[DEFAULT_LANGUAGE], key) ?? key;
+  return interpolate(text, params);
 }

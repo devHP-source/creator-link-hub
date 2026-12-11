@@ -1,0 +1,7 @@
+/* Reserves the widget's height so the modal does not jump when it appears. */
+.turnstile-widget {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--turnstile-min-height);
+}

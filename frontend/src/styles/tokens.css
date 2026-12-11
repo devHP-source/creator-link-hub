@@ -14,11 +14,15 @@
   --color-glass: rgba(20, 8, 9, 0.72); /* modal and carousel arrows */
   --color-glass-solid: #140809; /* glass fallback under reduced transparency */
   --color-avatar-ring: rgba(245, 237, 230, 0.3); /* cream at 30%: decorative, not a focus ring */
+  --color-outline-subtle: rgba(245, 237, 230, 0.3); /* modal edge, inactive button outline */
+  --color-cream-muted: rgba(245, 237, 230, 0.75); /* inactive text on glass, still > 9:1 */
+  --color-backdrop: rgba(0, 0, 0, 0.6); /* behind the modal */
 
   --font-family-base:
     -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
     sans-serif;
   --font-size-brand: 1.75rem;
+  --font-size-title: 1.25rem; /* modal title */
   --font-size-body: 1.0625rem; /* 17px: pill/card label and body */
   --font-size-small: 0.8125rem; /* 13px: taglines, footer, hints */
   --font-size-badge: 0.75rem; /* 12px minimum */
@@ -62,6 +66,11 @@
   --skeleton-count-width: 3.2em;
   --skeleton-count-height: 1em;
   --modal-max-width: 420px;
+  --avatar-size-modal: 64px;
+  --icon-size-close: 20px;
+  --turnstile-min-height: 65px; /* height of the normal/flexible Turnstile widget */
+  --skeleton-badge-width: 4.5em;
+  --skeleton-badge-height: 1.5em;
   --qr-size-default: 360px;
 
   --radius-pill: 999px;
@@ -78,6 +87,7 @@
   --scale-active: 0.98;
   --border-width-contrast: 0px; /* 2px under prefers-contrast: more */
   --border-width-forced: 1px; /* pill outline under forced-colors: active */
+  --border-width-hairline: 1px; /* modal edge and modal buttons */
 
   --bg-image-scale: 1.3;
   --bg-image-blur: 40px; /* lower this first if scrolling stutters on a real phone */

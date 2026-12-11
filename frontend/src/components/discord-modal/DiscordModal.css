@@ -1,0 +1,165 @@
+/* No padding on the dialog box: the panel fills it, so backdrop clicks land outside its rect. */
+.discord-modal {
+  width: min(100% - 2 * var(--page-padding-x), var(--modal-max-width));
+  max-width: none;
+  max-height: calc(100% - 2 * var(--space-5));
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--radius-modal);
+  background: transparent;
+  color: var(--color-cream);
+  overscroll-behavior: contain;
+}
+
+.discord-modal::backdrop {
+  background-color: var(--color-backdrop);
+}
+
+.discord-modal__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-6) var(--space-6);
+  border: var(--border-width-hairline) solid var(--color-outline-subtle);
+  border-radius: var(--radius-modal);
+  background-color: var(--color-glass);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  text-align: center;
+}
+
+.discord-modal__close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-cream);
+  cursor: pointer;
+}
+
+.discord-modal__close-icon {
+  width: var(--icon-size-close);
+  height: var(--icon-size-close);
+}
+
+.discord-modal__avatar {
+  width: var(--avatar-size-modal);
+  height: var(--avatar-size-modal);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: var(--avatar-ring-width) solid var(--color-avatar-ring);
+  border-radius: 50%;
+}
+
+.discord-modal__title {
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.discord-modal__hint {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  opacity: var(--opacity-secondary);
+}
+
+/* Reserves two lines so switching messages does not move the button. */
+.discord-modal__status {
+  min-height: calc(2 * var(--line-height-base) * 1em);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+}
+
+.discord-modal__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--pill-height);
+  padding: var(--space-2) var(--space-5);
+  border: var(--border-width-hairline) solid var(--color-cream);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-pill);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    scale var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+/* Inactive until verified: outlined instead of filled, explained by the status line. */
+.discord-modal__action--inactive {
+  border-color: var(--color-outline-subtle);
+  background-color: transparent;
+  color: var(--color-cream-muted);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .discord-modal__action:not(.discord-modal__action--inactive):hover {
+    box-shadow: var(--shadow-glow-apricot);
+    scale: var(--scale-hover);
+  }
+}
+
+.discord-modal__action:not(.discord-modal__action--inactive):active {
+  scale: var(--scale-active);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discord-modal__action {
+    transition: none;
+  }
+}
+
+/* --color-glass is already solid here (tokens.css); the blur would only cost performance. */
+@media (prefers-reduced-transparency: reduce) {
+  .discord-modal__panel {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .discord-modal__panel,
+  .discord-modal__action--inactive {
+    border-color: var(--color-cream);
+  }
+
+  .discord-modal__action--inactive {
+    color: var(--color-cream);
+  }
+
+  .discord-modal__hint {
+    opacity: 1;
+  }
+}
+
+@media (prefers-contrast: more) and (hover: hover) {
+  .discord-modal__action:not(.discord-modal__action--inactive):hover {
+    outline: var(--focus-ring-width) solid var(--color-apricot);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+@media (forced-colors: active) {
+  .discord-modal__panel,
+  .discord-modal__action {
+    border: var(--border-width-forced) solid CanvasText;
+  }
+}
