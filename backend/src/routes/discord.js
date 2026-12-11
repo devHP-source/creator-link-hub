@@ -1,7 +1,7 @@
 import express, { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { env } from '../config/env.js';
-import { createTurnstileService } from '../services/turnstile-service.js';
+import { createTurnstileService } from '../services/turnstileService.js';
 
 const VERIFY_RATE_WINDOW_MS = 10 * 60 * 1000;
 const VERIFY_RATE_LIMIT = 10; // per IP per window
@@ -56,7 +56,6 @@ router.post(
       return;
     }
 
-    // Checked before siteverify: no reason to spend the token when invites are closed.
     if (env.discordStatus !== 'open') {
       res.status(403).json({ error: ERRORS.closed });
       return;

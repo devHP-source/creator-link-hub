@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { LanguageContext } from '../i18n/language-context.js';
+import { LanguageContext } from '../i18n/i18nContext.js';
 
 export function useTranslation() {
   const context = useContext(LanguageContext);

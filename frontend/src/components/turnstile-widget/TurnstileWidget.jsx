@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { loadTurnstile } from './load-turnstile.js';
+import { loadTurnstile } from './loadTurnstile.js';
 import './TurnstileWidget.css';
 
 const FLEXIBLE_MIN_WIDTH_PX = 300; // Turnstile's "flexible" size needs at least this width

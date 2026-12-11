@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { LanguageContext } from './language-context.js';
+import { LanguageContext } from './i18nContext.js';
 import {
   detectInitialLanguage,
   isSupportedLanguage,

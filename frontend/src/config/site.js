@@ -1,6 +1,7 @@
 export const site = {
   brandName: 'PauHD Films',
   author: 'Gideon Paulo Alipio Del Poso',
+  bio: 'Vlogs | Gaming | Entertainment | Music | Streamer', // same in every language
   contactEmail: 'pauhdfilms.contact@gmail.com',
   fallbackSubscribers: 11600, // shown if the API is slow or down; update by hand occasionally
   platforms: [
@@ -11,7 +12,13 @@ export const site = {
       icon: 'youtube',
       live: true,
     },
-    { id: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@pauhdfilms', icon: 'tiktok' },
+    {
+      id: 'tiktok',
+      label: 'TikTok',
+      url: 'https://www.tiktok.com/@pauhdfilms',
+      icon: 'tiktok',
+      streams: true, // "LIVE" label on the desktop tile; does not check whether a stream is on
+    },
     {
       id: 'instagram',
       label: 'Instagram',

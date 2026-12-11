@@ -30,3 +30,22 @@
     opacity: 1;
   }
 }
+
+.language-toggle--segmented {
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-toggle-track);
+}
+
+.language-toggle--segmented .language-toggle__button[aria-pressed='true'] {
+  background-color: var(--color-apricot);
+  color: var(--color-ink);
+}
+
+@media (forced-colors: active) {
+  .language-toggle--segmented .language-toggle__button[aria-pressed='true'] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}

@@ -20,6 +20,20 @@
   border-radius: var(--radius-pill);
 }
 
+.skeleton--tile {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-card);
+}
+
+/* QR code placeholder (on cream). */
+.skeleton--qr {
+  flex: none;
+  width: var(--qr-size-tile);
+  height: var(--qr-size-tile);
+  background-color: var(--color-skeleton-on-cream);
+}
+
 .skeleton--count {
   display: inline-block;
   width: var(--skeleton-count-width);
@@ -28,7 +42,7 @@
   background-color: var(--color-skeleton-on-cream);
 }
 
-/* Status badge placeholder inside a pill or card (on cream). */
+/* Status badge placeholder inside a pill (on cream). */
 .skeleton--badge {
   display: inline-block;
   width: var(--skeleton-badge-width);
@@ -39,7 +53,8 @@
 }
 
 .skeleton--count::after,
-.skeleton--badge::after {
+.skeleton--badge::after,
+.skeleton--qr::after {
   background: linear-gradient(
     90deg,
     transparent,

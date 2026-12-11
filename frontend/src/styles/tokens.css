@@ -5,18 +5,27 @@
   --color-cream: #f5ede6; /* pill/card background, body text on dark */
   --color-ink: #1a0a0b; /* text on cream */
   --color-ink-muted: #6b5a57; /* disabled label/icon on cream, 5.62:1; full ink under more contrast */
+  --color-white: #ffffff;
+  --color-discord-surface: #313338; /* Discord tile */
+  --color-discord-blurple: #5865f2; /* Discord "Open" badge: white text only (~4.6:1) */
+  --color-discord-border: rgba(88, 101, 242, 0.55);
   --color-skeleton: rgba(245, 237, 230, 0.12);
   --color-skeleton-highlight: rgba(245, 237, 230, 0.08); /* shimmer band over the skeleton */
   --color-skeleton-on-cream: rgba(26, 10, 11, 0.12); /* ink at 12%: skeletons inside pills/cards */
   --color-skeleton-highlight-on-cream: rgba(255, 255, 255, 0.5);
   --color-glow-oxblood: rgba(74, 15, 20, 0.7); /* soft radial glow at the top of the page */
   --color-vignette: rgba(0, 0, 0, 0.85); /* top and bottom edges of the background */
-  --color-glass: rgba(20, 8, 9, 0.72); /* modal and carousel arrows */
+  --color-glass: rgba(20, 8, 9, 0.72); /* modal */
   --color-glass-solid: #140809; /* glass fallback under reduced transparency */
   --color-avatar-ring: rgba(245, 237, 230, 0.3); /* cream at 30%: decorative, not a focus ring */
   --color-outline-subtle: rgba(245, 237, 230, 0.3); /* modal edge, inactive button outline */
   --color-cream-muted: rgba(245, 237, 230, 0.75); /* inactive text on glass, still > 9:1 */
   --color-backdrop: rgba(0, 0, 0, 0.6); /* behind the modal */
+  --color-cream-soft: rgba(245, 237, 230, 0.85); /* secondary text on dark tiles */
+  --color-cream-disabled: rgba(245, 237, 230, 0.6); /* Discord tile: full / coming soon */
+  --color-tile-border: rgba(245, 237, 230, 0.12); /* brand tile edge */
+  --color-toggle-track: rgba(0, 0, 0, 0.25); /* segmented EN/IT toggle */
+  --color-thumbnail: #2a1517; /* behind the video thumbnail */
 
   --font-family-base:
     -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
@@ -26,12 +35,20 @@
   --font-size-body: 1.0625rem; /* 17px: pill/card label and body */
   --font-size-small: 0.8125rem; /* 13px: taglines, footer, hints */
   --font-size-badge: 0.75rem; /* 12px minimum */
+  --font-size-display: 3.5rem; /* 56px: brand name on the desktop tile */
+  --font-size-count-tile: 3.25rem; /* 52px: live count on the desktop tile */
+  --font-size-tile-title: 1.5rem; /* 24px */
+  --font-size-tile-text: 0.9375rem; /* 15px: taglines, "Watch on YouTube" */
+  --font-size-tile-hint: 0.875rem; /* 14px: QR hint */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
+  --font-weight-bold: 700;
   --line-height-base: 1.5;
   --line-height-tight: 1.2;
   --letter-spacing-pill: 0.02em;
+  --letter-spacing-display: -0.02em;
+  --letter-spacing-label: 0.06em;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -53,13 +70,21 @@
   --touch-target: 44px;
   --pill-height: 56px;
   --icon-size-pill: 24px;
-  --icon-size-card: 48px;
+  --icon-size-tile: 32px;
   --avatar-size-mobile: 88px;
-  --avatar-size-desktop: 72px;
+  --avatar-size-tile: 120px;
   --avatar-ring-width: 2px;
-  --card-width: 260px;
-  --card-height: 340px;
-  --card-gap: var(--space-5);
+  --bento-max-width: 1180px;
+  --bento-row-height: 210px;
+  --bento-gap: var(--space-4);
+  --tile-padding: var(--space-6);
+  --tile-padding-brand: 36px;
+  --thumbnail-width: 316px; /* 16:9, fills the height of a bento row */
+  --thumbnail-max-share: 58%; /* of its tile, on narrow desktops */
+  --qr-size-tile: 104px;
+  /* Reference only (same reason as --cq-pill-stack): column width below which the QR tile stacks. */
+  --cq-qr-stack: 250px;
+  --live-dot-size: 8px;
   --badge-padding-y: 2px;
   --badge-padding-x: 10px;
   --count-line-height: 1.2em; /* height of one digit on the subscriber count reel */
@@ -76,14 +101,17 @@
   --radius-pill: 999px;
   --radius-card: 28px;
   --radius-modal: 24px;
+  --radius-thumbnail: 18px;
 
   /* Soft glow only, for hover and focus: no 0 0 0 2px ring (it doubles the focus outline). */
   --shadow-glow-apricot: 0 8px 24px rgba(246, 178, 122, 0.35);
+  --shadow-glow-blurple: 0 8px 24px rgba(88, 101, 242, 0.45);
   --blur-glass: 24px;
   --opacity-secondary: 0.7;
   --focus-ring-width: 2px;
   --focus-ring-offset: 3px;
   --scale-hover: 1.02;
+  --scale-tile-hover: 1.015;
   --scale-active: 0.98;
   --border-width-contrast: 0px; /* 2px under prefers-contrast: more */
   --border-width-forced: 1px; /* pill outline under forced-colors: active */
@@ -111,6 +139,7 @@
     --stagger-reveal: 0ms;
     --reveal-distance: 0px;
     --scale-hover: 1;
+    --scale-tile-hover: 1;
     --scale-active: 1;
   }
 }
@@ -125,6 +154,11 @@
   :root {
     --color-ink-muted: var(--color-ink);
     --border-width-contrast: 2px;
+    --color-cream-soft: var(--color-cream);
+    --color-cream-disabled: var(--color-cream);
+    --color-discord-border: var(--color-cream);
+    --color-tile-border: var(--color-cream);
     --shadow-glow-apricot: none; /* components show a solid outline instead */
+    --shadow-glow-blurple: none;
   }
 }

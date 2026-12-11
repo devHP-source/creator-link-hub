@@ -5,13 +5,33 @@ export const it = {
   linkPill: {
     opensInNewTab: '(si apre in una nuova scheda)',
   },
+  taglines: {
+    tiktok: 'Dirette e clip',
+    instagram: 'Dietro le quinte',
+    facebook: 'Novità e aggiornamenti',
+    discord: 'Entra nella community',
+  },
   status: {
+    open: 'Aperto',
     comingSoon: 'In arrivo',
     full: 'Completo',
     loading: 'Caricamento stato',
   },
   youtube: {
     subscribers: 'iscritti',
+    subscribersLabel: 'iscritti su YouTube', // under the count on the desktop tile
+  },
+  latestVideo: {
+    label: 'Ultimo video',
+    watch: 'Guarda su YouTube',
+  },
+  live: {
+    label: 'LIVE',
+  },
+  qr: {
+    title: 'Apri sul telefono',
+    hint: 'Inquadra il codice QR',
+    alt: 'Codice QR di {url}',
   },
   discordModal: {
     title: 'Discord ufficiale di {brand}',

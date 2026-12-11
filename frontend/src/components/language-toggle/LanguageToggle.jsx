@@ -2,11 +2,16 @@ import { useTranslation } from '../../hooks/useTranslation.js';
 import { SUPPORTED_LANGUAGES } from '../../i18n/languages.js';
 import './LanguageToggle.css';
 
-export default function LanguageToggle() {
+// variant 'segmented': the filled two-button switch on the desktop brand tile.
+export default function LanguageToggle({ variant = null }) {
   const { language, setLanguage, t } = useTranslation();
 
   return (
-    <div className="language-toggle" role="group" aria-label={t('languageToggle.label')}>
+    <div
+      className={`language-toggle${variant ? ` language-toggle--${variant}` : ''}`}
+      role="group"
+      aria-label={t('languageToggle.label')}
+    >
       {SUPPORTED_LANGUAGES.map((option) => (
         <button
           key={option.code}

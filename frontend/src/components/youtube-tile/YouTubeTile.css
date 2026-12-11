@@ -1,0 +1,14 @@
+.youtube-tile {
+  background-color: var(--color-apricot);
+}
+
+.youtube-tile__count {
+  font-size: min(var(--font-size-count-tile), 26cqi); /* never wider than the tile */
+  letter-spacing: var(--letter-spacing-display);
+  line-height: var(--count-line-height);
+}
+
+.youtube-tile__count .subscriber-count {
+  min-height: var(--count-line-height); /* same height while the skeleton shows */
+  font-weight: var(--font-weight-bold);
+}

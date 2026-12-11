@@ -11,3 +11,7 @@ export const DISCORD_WAKING_HINT_MS = 3 * 1000; // verify still pending after th
 export const DISCORD_VERIFY_TIMEOUT_MS = 60 * 1000; // one attempt; covers a Render cold start
 export const DISCORD_VERIFY_RETRY_MS = 5 * 1000; // pause between attempts while the server wakes
 export const DISCORD_VERIFY_GIVE_UP_MS = 90 * 1000; // total time before showing the failed state
+
+export const LATEST_VIDEO_FALLBACK_AFTER_MS = 8 * 1000; // show the channel link after this long without an answer
+export const LATEST_VIDEO_RETRY_MS = 15 * 1000; // slower than the stats retry, to stay well under the server's rate limit
+export const LATEST_VIDEO_REQUEST_TIMEOUT_MS = 10 * 1000;

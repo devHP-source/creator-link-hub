@@ -1,0 +1,22 @@
+.social-tile__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+}
+
+.social-tile__live::before {
+  content: '';
+  width: var(--live-dot-size);
+  height: var(--live-dot-size);
+  border-radius: 50%;
+  background-color: var(--color-oxblood);
+}
+
+@media (forced-colors: active) {
+  .social-tile__live::before {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}

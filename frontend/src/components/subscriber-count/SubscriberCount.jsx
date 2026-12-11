@@ -1,5 +1,5 @@
 import { useTranslation } from '../../hooks/useTranslation.js';
-import { formatCompactCount } from '../../i18n/format-count.js';
+import { formatCompactCount } from '../../i18n/formatCount.js';
 import Skeleton from '../skeleton/Skeleton.jsx';
 import './SubscriberCount.css';
 

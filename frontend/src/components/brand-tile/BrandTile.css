@@ -1,0 +1,46 @@
+.brand-tile {
+  padding: var(--tile-padding-brand);
+  border: max(var(--border-width-hairline), var(--border-width-contrast)) solid
+    var(--color-tile-border);
+  background-color: var(--color-oxblood);
+  color: var(--color-cream);
+}
+
+.brand-tile__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.brand-tile__avatar {
+  width: var(--avatar-size-tile);
+  height: var(--avatar-size-tile);
+  object-fit: cover;
+  border: var(--avatar-ring-width) solid var(--color-avatar-ring);
+  border-radius: 50%;
+}
+
+.brand-tile__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.brand-tile__name {
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: 1.05;
+}
+
+.brand-tile__bio {
+  color: var(--color-cream-soft);
+  font-size: var(--font-size-body);
+  text-wrap: balance;
+}
+
+@media (forced-colors: active) {
+  .brand-tile {
+    border-color: CanvasText;
+  }
+}

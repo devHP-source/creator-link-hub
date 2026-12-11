@@ -1,0 +1,38 @@
+.discord-tile {
+  --tile-glow: var(--shadow-glow-blurple);
+
+  border: max(var(--border-width-hairline), var(--border-width-contrast)) solid
+    var(--color-discord-border);
+  background-color: var(--color-discord-surface);
+  color: var(--color-cream);
+}
+
+.discord-tile .bento-tile__tagline {
+  color: var(--color-cream-soft);
+}
+
+/* Full or coming soon; the badge keeps full strength. */
+.discord-tile--muted,
+.discord-tile--muted .bento-tile__tagline {
+  color: var(--color-cream-disabled);
+}
+
+/* The badge skeleton is made for cream. */
+.discord-tile .skeleton--badge {
+  background-color: var(--color-skeleton);
+}
+
+.discord-tile .skeleton--badge::after {
+  background: linear-gradient(90deg, transparent, var(--color-skeleton-highlight), transparent);
+}
+
+@media (forced-colors: active) {
+  .discord-tile {
+    border-color: CanvasText;
+  }
+
+  .discord-tile--muted,
+  .discord-tile--muted .bento-tile__tagline {
+    color: GrayText;
+  }
+}

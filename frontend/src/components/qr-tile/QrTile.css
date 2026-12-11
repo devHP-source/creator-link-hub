@@ -1,0 +1,63 @@
+.qr-tile {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+/* Always dark on cream, also in forced colors: anything else may not scan. */
+.qr-tile__code {
+  flex: none;
+  width: var(--qr-size-tile);
+  height: var(--qr-size-tile);
+  overflow: visible;
+  forced-color-adjust: none;
+}
+
+.qr-tile__paper {
+  fill: var(--color-cream);
+}
+
+.qr-tile__ink {
+  fill: var(--color-ink);
+}
+
+/* Painted above the code's quiet zone. */
+.qr-tile__text {
+  position: relative;
+  min-width: 0;
+}
+
+.qr-tile__title {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+}
+
+.qr-tile__hint {
+  margin-top: 6px;
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-tile-hint);
+  line-height: 1.4;
+}
+
+/* --cq-qr-stack: too narrow for the text beside the code. */
+@container bento-slot (max-width: 250px) {
+  .qr-tile {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .qr-tile__hint {
+    margin-top: 0;
+  }
+}
+
+/* The quiet zone is visible here, so the text moves away from it. */
+@media (forced-colors: active) {
+  .qr-tile {
+    gap: var(--space-6);
+  }
+}

@@ -1,0 +1,102 @@
+.bento-tile {
+  --tile-glow: var(--shadow-glow-apricot);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+  padding: var(--tile-padding);
+  border: var(--border-width-contrast) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-size: var(--font-size-tile-text);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-base);
+  text-align: left;
+  text-decoration: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    scale var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-out);
+  animation: bento-tile-reveal var(--dur-reveal) var(--ease-out) backwards;
+  animation-delay: calc(var(--reveal-index, 0) * var(--stagger-reveal));
+}
+
+@keyframes bento-tile-reveal {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-distance);
+  }
+}
+
+/* Text blocks shared by the tiles. */
+.bento-tile__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.bento-tile__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.bento-tile__title {
+  font-size: var(--font-size-tile-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.bento-tile__tagline {
+  color: var(--color-ink-muted);
+}
+
+.bento-tile--interactive {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .bento-tile--interactive:hover {
+    box-shadow: var(--tile-glow);
+    scale: var(--scale-tile-hover);
+  }
+}
+
+.bento-tile--interactive:focus-visible {
+  box-shadow: var(--tile-glow);
+  scale: var(--scale-tile-hover);
+}
+
+.bento-tile--interactive:active {
+  scale: var(--scale-active);
+}
+
+/* Accessibility media queries (tokens handle durations, scales and colors). */
+@media (prefers-reduced-motion: reduce) {
+  .bento-tile {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* The glow tokens are `none` under more contrast; show a solid outline on hover instead. */
+@media (prefers-contrast: more) and (hover: hover) {
+  .bento-tile--interactive:hover {
+    outline: var(--focus-ring-width) solid var(--color-apricot);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+@media (forced-colors: active) {
+  .bento-tile {
+    border: var(--border-width-forced) solid CanvasText;
+  }
+}

@@ -31,6 +31,16 @@ export function fetchYouTubeStats(signal) {
   return getJson('/api/youtube/stats', { signal });
 }
 
+// Resolves to { videoId, title, publishedAt, thumbnailPath, stale } or { video: null }.
+export function fetchLatestVideo(signal) {
+  return getJson('/api/youtube/latest', { signal });
+}
+
+// Full URL of a path the API returned, e.g. a thumbnail.
+export function getApiUrl(path) {
+  return `${API_BASE_URL}${path}`;
+}
+
 export function fetchDiscordStatus(signal) {
   return getJson('/api/discord/status', { signal });
 }

@@ -13,3 +13,9 @@
   text-align: center;
   text-wrap: balance;
 }
+
+.status-badge--open {
+  border-color: var(--color-white);
+  background-color: var(--color-discord-blurple);
+  color: var(--color-white);
+}

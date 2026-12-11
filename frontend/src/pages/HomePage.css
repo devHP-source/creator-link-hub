@@ -10,3 +10,18 @@
 .home-page__main {
   flex: 1;
 }
+
+/* --bp-desktop: bento grid with the footer right below it, centered vertically. The page grows past
+   its min-height in shorter windows, so nothing is cut off and it scrolls from the top. */
+@media (min-width: 1024px) {
+  .home-page {
+    justify-content: center;
+    gap: var(--space-6);
+    max-width: calc(var(--bento-max-width) + 2 * var(--space-8));
+    padding: var(--space-12) var(--space-8) var(--space-8);
+  }
+
+  .home-page__main {
+    flex: none;
+  }
+}
