@@ -6,21 +6,10 @@
   padding: var(--space-5);
 }
 
-/* Always dark on cream, also in forced colors: anything else may not scan. */
 .qr-tile__code {
   flex: none;
   width: var(--qr-size-tile);
   height: var(--qr-size-tile);
-  overflow: visible;
-  forced-color-adjust: none;
-}
-
-.qr-tile__paper {
-  fill: var(--color-cream);
-}
-
-.qr-tile__ink {
-  fill: var(--color-ink);
 }
 
 /* Painted above the code's quiet zone. */

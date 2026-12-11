@@ -1,0 +1,13 @@
+/* Always dark on cream, also in forced colors: anything else may not scan. */
+.qr-code {
+  overflow: visible;
+  forced-color-adjust: none;
+}
+
+.qr-code__paper {
+  fill: var(--color-cream);
+}
+
+.qr-code__ink {
+  fill: var(--color-ink);
+}

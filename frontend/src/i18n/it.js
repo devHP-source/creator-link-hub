@@ -32,6 +32,11 @@ export const it = {
     title: 'Apri sul telefono',
     hint: 'Inquadra il codice QR',
     alt: 'Codice QR di {url}',
+    cardHint: 'Fai uno screenshot e scansiona', // under the code on the /qr card
+    downloadSvg: 'Scarica SVG',
+    downloadPng: 'Scarica PNG',
+    downloadFailed: 'Download non riuscito. Riprova.',
+    failed: 'Il codice QR non si è caricato. Ricarica la pagina.',
   },
   discordModal: {
     title: 'Discord ufficiale di {brand}',

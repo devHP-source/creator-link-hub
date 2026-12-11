@@ -4,3 +4,5 @@ export const siteUrl = (import.meta.env.VITE_SITE_URL || window.location.origin)
   /\/+$/,
   '',
 );
+
+export const shortSiteUrl = siteUrl.replace(/^https?:\/\//, ''); // as shown to people

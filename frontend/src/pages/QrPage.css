@@ -1,0 +1,99 @@
+.qr-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+}
+
+.qr-page__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.qr-page__downloads {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.qr-page__button {
+  min-height: var(--pill-height);
+  padding: var(--space-2) var(--space-6);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-pill);
+  cursor: pointer;
+  transition:
+    scale var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .qr-page__button:hover {
+    box-shadow: var(--shadow-glow-apricot);
+    scale: var(--scale-hover);
+  }
+}
+
+.qr-page__button:active {
+  scale: var(--scale-active);
+}
+
+.qr-page__error {
+  flex-basis: 100%;
+  font-size: var(--font-size-small);
+  text-align: center;
+}
+
+.qr-page__error:empty {
+  margin-top: calc(-1 * var(--space-3)); /* no empty row below the buttons */
+}
+
+/* Overlay for OBS: nothing is painted behind the card. The dark color scheme is off too, because
+   browsers give dark pages a dark backdrop of their own. */
+.qr-overlay-root {
+  color-scheme: only light;
+  overflow: hidden;
+}
+
+.qr-overlay-root,
+.qr-overlay-root body {
+  background-color: transparent;
+}
+
+.qr-overlay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* a source narrower than the card shrinks it */
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qr-page__button {
+    transition: none;
+  }
+}
+
+/* The glow token is `none` under more contrast; show a solid outline on hover instead. */
+@media (prefers-contrast: more) and (hover: hover) {
+  .qr-page__button:hover {
+    outline: var(--focus-ring-width) solid var(--color-apricot);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+@media (forced-colors: active) {
+  .qr-page__button {
+    border: var(--border-width-forced) solid CanvasText;
+  }
+}

@@ -97,6 +97,9 @@
   --skeleton-badge-width: 4.5em;
   --skeleton-badge-height: 1.5em;
   --qr-size-default: 360px;
+  /* Card text as a share of the code width: 17px and 13px at the default size. */
+  --qr-url-share: calc(17 / 360);
+  --qr-hint-share: calc(13 / 360);
 
   --radius-pill: 999px;
   --radius-card: 28px;

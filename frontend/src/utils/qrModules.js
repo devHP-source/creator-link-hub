@@ -1,11 +1,9 @@
 import QRCode from 'qrcode';
 
-const ERROR_CORRECTION_LEVEL = 'M'; // no logo on top of the code, so M is enough
-
 // Import this file only with a dynamic import(): it pulls in the qrcode package.
 // Returns the side length in modules and one SVG path (one unit per module) of the dark ones.
-export function createQrModules(text) {
-  const { modules } = QRCode.create(text, { errorCorrectionLevel: ERROR_CORRECTION_LEVEL });
+export function createQrModules(text, errorCorrectionLevel) {
+  const { modules } = QRCode.create(text, { errorCorrectionLevel });
   const { size, data } = modules;
   let path = '';
 

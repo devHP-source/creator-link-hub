@@ -32,6 +32,11 @@ export const en = {
     title: 'Open on your phone',
     hint: 'Scan with your camera',
     alt: 'QR code for {url}',
+    cardHint: 'Screenshot & scan', // under the code on the /qr card
+    downloadSvg: 'Download SVG',
+    downloadPng: 'Download PNG',
+    downloadFailed: 'Download failed. Try again.',
+    failed: 'The QR code didn’t load. Reload the page.',
   },
   discordModal: {
     title: 'Official {brand} Discord',

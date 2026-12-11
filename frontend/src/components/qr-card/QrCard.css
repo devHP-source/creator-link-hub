@@ -1,0 +1,45 @@
+/* The code's quiet zone doubles as the top and side padding. --qr-card-ratio: card width divided
+   by code width, set by the component. */
+.qr-card {
+  --qr-size: var(--qr-size-default);
+
+  width: calc(var(--qr-size) * var(--qr-card-ratio));
+  max-width: 100%;
+  border-radius: var(--radius-card);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  text-align: center;
+  forced-color-adjust: none;
+}
+
+/* Clips the square corners of the quiet zone to the card's. */
+.qr-card__code {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.qr-card__text {
+  padding: 0 var(--space-6) var(--space-6);
+}
+
+/* Both lines grow with a large code, so they stay readable on a stream. */
+.qr-card__url {
+  font-size: max(var(--font-size-body), calc(var(--qr-size) * var(--qr-url-share)));
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.qr-card__hint {
+  margin-top: var(--space-1);
+  font-size: max(var(--font-size-small), calc(var(--qr-size) * var(--qr-hint-share)));
+  font-weight: var(--font-weight-regular);
+  opacity: var(--opacity-secondary);
+}
+
+@media (prefers-contrast: more) {
+  .qr-card__hint {
+    opacity: 1;
+  }
+}
