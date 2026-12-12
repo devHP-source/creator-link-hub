@@ -6,12 +6,16 @@ import './YouTubeTile.css';
 
 // Screen readers hear "YouTube 11.6K subscribers" (the count brings its own text), so the
 // visible label is hidden from them. A hidden count shows just the platform name.
-export default function YouTubeTile({ platform, item }) {
+// hasAttribution: YouTube API data is on screen (count or latest video), so the source is named.
+export default function YouTubeTile({ ref = null, platform, item, hasAttribution = false }) {
   const { t } = useTranslation();
   const { count } = item;
+  const attribution = hasAttribution ? (
+    <span className="youtube-tile__attribution">{t('youtube.attribution')}</span>
+  ) : null;
 
   return (
-    <BentoTile className="youtube-tile" href={platform.url}>
+    <BentoTile ref={ref} className="youtube-tile" href={platform.url}>
       <TileIcon name={platform.icon} />
       {count ? (
         <span className="bento-tile__body">
@@ -20,9 +24,13 @@ export default function YouTubeTile({ platform, item }) {
             <SubscriberCount value={count.value} source={count.source} />
           </span>
           <span aria-hidden="true">{t('youtube.subscribersLabel')}</span>
+          {attribution}
         </span>
       ) : (
-        <span className="bento-tile__title">{platform.label}</span>
+        <span className="bento-tile__body">
+          <span className="bento-tile__title">{platform.label}</span>
+          {attribution}
+        </span>
       )}
     </BentoTile>
   );

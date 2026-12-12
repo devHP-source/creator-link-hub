@@ -1,10 +1,15 @@
+import { STATS_STATUS } from '../hooks/useYouTubeStats.js';
 import { getDiscordCardState } from './discord.js';
 
 // What a platform shows and does right now; shared by the mobile pill and the desktop tile.
-// count: { value, source } for the live platform, or null (a hidden count shows just the name).
+// count: { value, source } for the live platform while its count is loading or live, else null:
+// the 'no count' state (not agreed yet, hidden count, or no data) shows just the name.
 // Gated platforms (Discord) get their state from the server, not from site.js.
 export function getPlatformItem(platform, { youtubeStats, discordStatus, onDiscordOpen }) {
-  const hasCount = platform.live && youtubeStats && !youtubeStats.hidden;
+  const hasCount =
+    platform.live &&
+    !youtubeStats?.hidden &&
+    (youtubeStats?.status === STATS_STATUS.loading || youtubeStats?.status === STATS_STATUS.live);
   const gate = platform.gated ? getDiscordCardState(discordStatus) : null;
 
   return {

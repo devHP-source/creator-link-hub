@@ -4,7 +4,8 @@
   gap: var(--space-8);
   min-height: 100vh;
   min-height: 100dvh;
-  padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+  /* --notice-space: set while the agreement notice covers the bottom of the page (HomePage.jsx). */
+  padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom) + var(--notice-space, 0px));
 }
 
 .home-page__main {
@@ -18,7 +19,7 @@
     justify-content: center;
     gap: var(--space-6);
     max-width: calc(var(--bento-max-width) + 2 * var(--space-8));
-    padding: var(--space-12) var(--space-8) var(--space-8);
+    padding: var(--space-12) var(--space-8) calc(var(--space-8) + var(--notice-space, 0px));
   }
 
   .home-page__main {

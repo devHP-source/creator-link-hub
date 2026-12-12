@@ -74,6 +74,19 @@
   opacity: var(--opacity-secondary);
 }
 
+.discord-modal__text {
+  font-size: var(--font-size-notice);
+  font-weight: var(--font-weight-regular);
+}
+
+.discord-modal__link {
+  display: inline-block;
+  padding-block: var(--space-1);
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
+}
+
 /* Reserves two lines so switching messages does not move the button. */
 .discord-modal__status {
   min-height: calc(2 * var(--line-height-base) * 1em);

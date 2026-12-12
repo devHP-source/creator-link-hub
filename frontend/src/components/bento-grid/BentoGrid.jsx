@@ -3,6 +3,7 @@ import BrandTile from '../brand-tile/BrandTile.jsx';
 import DiscordTile from '../discord-tile/DiscordTile.jsx';
 import LatestVideoTile from '../latest-video-tile/LatestVideoTile.jsx';
 import QrTile from '../qr-tile/QrTile.jsx';
+import { STATS_STATUS } from '../../hooks/useYouTubeStats.js';
 import Skeleton from '../skeleton/Skeleton.jsx';
 import SocialTile from '../social-tile/SocialTile.jsx';
 import YouTubeTile from '../youtube-tile/YouTubeTile.jsx';
@@ -19,16 +20,31 @@ export default function BentoGrid({
   latestVideo,
   discordStatus,
   onDiscordOpen,
+  youtubeLinkRef,
 }) {
   const youtube = platforms.find((platform) => platform.live);
   const discord = platforms.find((platform) => platform.gated);
   const socials = platforms.filter((platform) => !platform.live && !platform.gated);
+  // Attribution while any YouTube API data is on screen: the count or the latest video.
+  const hasYouTubeData =
+    (youtubeStats.status === STATS_STATUS.live && !youtubeStats.hidden) ||
+    latestVideo.status === 'ready';
   const getItem = (platform) =>
     getPlatformItem(platform, { youtubeStats, discordStatus, onDiscordOpen });
 
   const slots = [
     { id: 'brand', size: 'large', tile: <BrandTile brandName={brandName} bio={bio} /> },
-    { id: 'youtube', tile: <YouTubeTile platform={youtube} item={getItem(youtube)} /> },
+    {
+      id: 'youtube',
+      tile: (
+        <YouTubeTile
+          ref={youtubeLinkRef}
+          platform={youtube}
+          item={getItem(youtube)}
+          hasAttribution={hasYouTubeData}
+        />
+      ),
+    },
     { id: 'discord', tile: <DiscordTile platform={discord} item={getItem(discord)} /> },
     {
       id: 'latest-video',

@@ -20,6 +20,29 @@ export const en = {
   youtube: {
     subscribers: 'subscribers',
     subscribersLabel: 'YouTube subscribers', // under the count on the desktop tile
+    attribution: 'Data from YouTube API Services', // desktop tile, only while YouTube data is shown
+    // Mobile, below the last pill: names the count, since it stands away from the pill.
+    attributionMobile: 'YouTube subscriber count are data from YouTube API Services',
+  },
+  // Legal microcopy: final wording, never reword. {name} placeholders become links.
+  termsNotice: {
+    title: 'Live data from YouTube',
+    text: 'To show the subscriber count and the latest video, this site uses YouTube API Services. By pressing "Agree" you agree to the {terms}, the {youtubeTerms} and the {privacy}.',
+    termsLink: 'Terms of Use',
+    youtubeTermsLink: 'YouTube Terms of Service',
+    privacyLink: 'Privacy Policy',
+    note: 'Without agreeing, the site still works, just without YouTube data.',
+    agree: 'Agree',
+    notNow: 'Not Now',
+  },
+  footer: {
+    line: '© {year} {brand} · {privacy} · {terms}',
+    privacyLink: 'Privacy & Cookies',
+    termsLink: 'Terms of Use',
+    youtubeTermsLink: 'YouTube Terms of Service',
+  },
+  legalPage: {
+    back: 'Back to links',
   },
   latestVideo: {
     label: 'Latest video',
@@ -40,6 +63,13 @@ export const en = {
   },
   discordModal: {
     title: 'Official {brand} Discord',
+    // Step 1 and the line under the widget are legal microcopy: never reword.
+    consentText:
+      'To protect the invite from bots, we use a security check by Cloudflare. The check processes your IP address and some browser signals and saves a small identifier in your browser.',
+    continue: 'Continue',
+    privacyLink: 'Privacy & Cookies',
+    alternative: 'Prefer not to? Email {email} to get the invite.',
+    securityCheck: 'Security check by Cloudflare · {privacy}',
     opensIn: 'Opens discord.gg in a new tab.',
     close: 'Close',
     join: 'Join Discord',

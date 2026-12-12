@@ -12,3 +12,10 @@
   min-height: var(--count-line-height); /* same height while the skeleton shows */
   font-weight: var(--font-weight-bold);
 }
+
+.youtube-tile__attribution {
+  color: var(--color-ink-soft-on-apricot);
+  font-size: var(--font-size-footnote);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-tight);
+}

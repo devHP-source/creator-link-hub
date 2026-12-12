@@ -24,8 +24,8 @@ function RollingDigit({ digit }) {
   );
 }
 
-// value: number, or null while loading. source ('loading' | 'live' | 'fallback') is exposed as
-// data-source for debugging only; the fallback looks the same as a live value on purpose.
+// value: number, or null while loading. source ('loading' | 'live') is exposed as
+// data-source for debugging only. Without a value from the API, no count is shown at all.
 export default function SubscriberCount({ value, source }) {
   const { language, t } = useTranslation();
   const hasValue = value !== null;

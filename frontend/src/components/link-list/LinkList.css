@@ -3,3 +3,21 @@
   flex-direction: column;
   gap: var(--space-3);
 }
+
+/* Source line below the last pill, only while YouTube API data is shown. Same treatment as the
+   footer text; balanced if large text or a narrow screen wraps it. */
+.link-list__attribution {
+  margin-top: var(--space-4);
+  color: var(--color-cream);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  text-align: center;
+  text-wrap: balance;
+  opacity: var(--opacity-secondary);
+}
+
+@media (prefers-contrast: more) {
+  .link-list__attribution {
+    opacity: 1;
+  }
+}

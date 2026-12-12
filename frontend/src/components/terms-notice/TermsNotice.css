@@ -1,0 +1,144 @@
+/* Solid on purpose (not glass): it stays over the content for longer and must read everywhere. */
+.terms-notice {
+  position: fixed;
+  bottom: max(var(--notice-offset), env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 1;
+  width: min(var(--notice-max-width), 100% - 2 * var(--notice-offset));
+  translate: -50% 0;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--notice-padding);
+  border: var(--border-width-hairline) solid var(--color-tile-border);
+  border-radius: var(--radius-modal);
+  background-color: var(--color-notice-surface);
+  box-shadow: var(--shadow-notice);
+  color: var(--color-cream);
+  animation: terms-notice-enter var(--dur-base) var(--ease-out) var(--dur-reveal) both;
+}
+
+.terms-notice--leaving {
+  animation: terms-notice-exit var(--dur-fast) var(--ease-out) forwards;
+}
+
+@keyframes terms-notice-enter {
+  from {
+    opacity: 0;
+    translate: -50% var(--reveal-distance);
+  }
+}
+
+@keyframes terms-notice-exit {
+  to {
+    opacity: 0;
+  }
+}
+
+.terms-notice__title {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.terms-notice__text {
+  font-size: var(--font-size-notice);
+  font-weight: var(--font-weight-regular);
+}
+
+/* Cream and underlined: apricot is rationed. */
+.terms-notice__link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
+}
+
+.terms-notice__note {
+  color: var(--color-cream-secondary);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+}
+
+.terms-notice__actions {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.terms-notice__button {
+  flex: 1;
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-5);
+  border: var(--border-width-hairline) solid var(--color-notice-button-border);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--color-cream);
+  font: inherit;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-pill);
+  cursor: pointer;
+  transition:
+    scale var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.terms-notice__button--primary {
+  border-color: var(--color-cream);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+@media (hover: hover) {
+  .terms-notice__button:hover {
+    box-shadow: var(--shadow-glow-apricot);
+    scale: var(--scale-hover);
+  }
+}
+
+.terms-notice__button:active {
+  scale: var(--scale-active);
+}
+
+/* --cq-notice-stack: narrow phones and 200% text get full-width stacked buttons. */
+@container (max-width: 22em) {
+  .terms-notice__actions {
+    flex-direction: column;
+  }
+}
+
+/* Durations and the rise distance are 0 here (tokens.css), so the card just appears. */
+@media (prefers-reduced-motion: reduce) {
+  .terms-notice__button {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .terms-notice {
+    border: var(--border-width-contrast) solid var(--color-cream);
+  }
+
+  .terms-notice__button {
+    border-color: var(--color-cream);
+  }
+
+  .terms-notice__note {
+    color: var(--color-cream);
+  }
+}
+
+@media (prefers-contrast: more) and (hover: hover) {
+  .terms-notice__button:hover {
+    outline: var(--focus-ring-width) solid var(--color-apricot);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+@media (forced-colors: active) {
+  .terms-notice,
+  .terms-notice__button {
+    border: var(--border-width-forced) solid CanvasText;
+  }
+}

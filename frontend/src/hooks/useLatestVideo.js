@@ -33,7 +33,8 @@ function toState(data) {
 }
 
 // status: 'loading', then 'ready' with a video, or 'unavailable' (no videos, or no answer after
-// LATEST_VIDEO_FALLBACK_AFTER_MS; keeps retrying). isEnabled: false on mobile, which has no tile.
+// LATEST_VIDEO_FALLBACK_AFTER_MS; keeps retrying). isEnabled: false on mobile, which has no tile,
+// and until the visitor agrees to the Terms; then nothing is requested and the tile links the channel.
 export function useLatestVideo(isEnabled) {
   const [latest, setLatest] = useState(LOADING);
 
@@ -73,5 +74,5 @@ export function useLatestVideo(isEnabled) {
     };
   }, [isEnabled]);
 
-  return latest;
+  return isEnabled ? latest : UNAVAILABLE;
 }

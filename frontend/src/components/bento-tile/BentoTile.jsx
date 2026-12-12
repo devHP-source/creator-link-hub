@@ -8,6 +8,7 @@ import './BentoTile.css';
  * - plain box: none of the above (brand, QR).
  */
 export default function BentoTile({
+  ref = null,
   className,
   href = null,
   onActivate = null,
@@ -19,6 +20,7 @@ export default function BentoTile({
   if (href) {
     return (
       <a
+        ref={ref}
         className={`bento-tile bento-tile--interactive ${className}`}
         href={href}
         target="_blank"

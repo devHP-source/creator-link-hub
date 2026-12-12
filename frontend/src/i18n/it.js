@@ -20,6 +20,29 @@ export const it = {
   youtube: {
     subscribers: 'iscritti',
     subscribersLabel: 'iscritti su YouTube', // under the count on the desktop tile
+    attribution: 'Dati di YouTube API Services', // desktop tile, only while YouTube data is shown
+    // Mobile, below the last pill: names the count, since it stands away from the pill.
+    attributionMobile: 'Numero di iscritti YouTube sono dati di YouTube API Services',
+  },
+  // Legal microcopy: final wording, never reword. {name} placeholders become links.
+  termsNotice: {
+    title: 'Dati live da YouTube',
+    text: "Per mostrare il numero di iscritti e l'ultimo video, questo sito usa YouTube API Services. Premendo «Accetto» accetti i {terms}, i {youtubeTerms} e l'{privacy}.",
+    termsLink: 'Termini di utilizzo',
+    youtubeTermsLink: 'Termini di servizio di YouTube',
+    privacyLink: 'Informativa privacy',
+    note: 'Senza accettare il sito funziona comunque, solo senza i dati di YouTube.',
+    agree: 'Accetto',
+    notNow: 'Non ora',
+  },
+  footer: {
+    line: '© {year} {brand} · {privacy} · {terms}',
+    privacyLink: 'Privacy e cookie',
+    termsLink: 'Termini di utilizzo',
+    youtubeTermsLink: 'Termini di servizio di YouTube',
+  },
+  legalPage: {
+    back: 'Torna ai link',
   },
   latestVideo: {
     label: 'Ultimo video',
@@ -40,6 +63,13 @@ export const it = {
   },
   discordModal: {
     title: 'Discord ufficiale di {brand}',
+    // Step 1 and the line under the widget are legal microcopy: never reword.
+    consentText:
+      "Per proteggere l'invito dai bot usiamo una verifica di sicurezza di Cloudflare. La verifica elabora il tuo indirizzo IP e alcuni segnali del browser e salva un piccolo identificativo nel tuo browser.",
+    continue: 'Continua',
+    privacyLink: 'Privacy e cookie',
+    alternative: "Preferisci di no? Scrivi a {email} per ricevere l'invito.",
+    securityCheck: 'Verifica di sicurezza di Cloudflare · {privacy}',
     opensIn: 'Si apre discord.gg in una nuova scheda.',
     close: 'Chiudi',
     join: 'Unisciti al Discord',

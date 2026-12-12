@@ -1,13 +1,22 @@
 import { useEffect, useState } from 'react';
-import { fetchYouTubeStats } from '../api/client.js';
+import { ApiError, fetchYouTubeStats } from '../api/client.js';
 import {
-  STATS_FALLBACK_AFTER_MS,
+  STATS_NO_COUNT_AFTER_MS,
   STATS_REQUEST_TIMEOUT_MS,
   STATS_RETRY_MS,
   YOUTUBE_POLL_MS,
 } from '../config/timing.js';
 
-const INITIAL_STATE = { status: 'loading', subscriberCount: null, hidden: false };
+export const STATS_STATUS = Object.freeze({
+  off: 'off', // the visitor has not agreed to the Terms: nothing is requested
+  loading: 'loading',
+  live: 'live',
+  unavailable: 'unavailable', // no usable value: the "no count" state
+});
+
+const OFF = { status: STATS_STATUS.off, subscriberCount: null, hidden: false };
+const LOADING = { status: STATS_STATUS.loading, subscriberCount: null, hidden: false };
+const UNAVAILABLE = { status: STATS_STATUS.unavailable, subscriberCount: null, hidden: false };
 
 function isValidStats(data) {
   if (data?.hidden === true) return true;
@@ -18,12 +27,16 @@ function isPageVisible() {
   return document.visibilityState === 'visible';
 }
 
-// status: 'loading' until the first answer, 'fallback' after STATS_FALLBACK_AFTER_MS without
-// one, 'live' once the server answers. A later failure keeps the last live value on screen.
-export function useYouTubeStats(fallbackCount) {
-  const [stats, setStats] = useState(INITIAL_STATE);
+// isEnabled: false until the visitor agrees to the Terms; then 'loading' until the first answer,
+// 'unavailable' after STATS_NO_COUNT_AFTER_MS without one (keeps retrying), 'live' once the server
+// answers. An error status from the server (e.g. 503: nothing usable) drops a shown value; a
+// network error keeps it, as the server may only be restarting.
+export function useYouTubeStats(isEnabled) {
+  const [stats, setStats] = useState(LOADING);
 
   useEffect(() => {
+    if (!isEnabled) return undefined;
+
     let isActive = true;
     let hasLiveValue = false;
     let pollTimerId = null;
@@ -53,13 +66,17 @@ export function useYouTubeStats(fallbackCount) {
 
         hasLiveValue = true;
         setStats({
-          status: 'live',
+          status: STATS_STATUS.live,
           subscriberCount: data.hidden ? null : data.subscriberCount,
           hidden: data.hidden === true,
         });
         scheduleNext(YOUTUBE_POLL_MS);
-      } catch {
+      } catch (error) {
         if (!isActive) return;
+        if (error instanceof ApiError) {
+          hasLiveValue = false;
+          setStats(UNAVAILABLE);
+        }
         scheduleNext(hasLiveValue ? YOUTUBE_POLL_MS : STATS_RETRY_MS);
       }
     }
@@ -71,22 +88,21 @@ export function useYouTubeStats(fallbackCount) {
       }
     }
 
-    const fallbackTimerId = setTimeout(() => {
-      if (hasLiveValue) return;
-      setStats({ status: 'fallback', subscriberCount: fallbackCount, hidden: false });
-    }, STATS_FALLBACK_AFTER_MS);
+    const noCountTimerId = setTimeout(() => {
+      setStats((current) => (current.status === STATS_STATUS.loading ? UNAVAILABLE : current));
+    }, STATS_NO_COUNT_AFTER_MS);
 
     document.addEventListener('visibilitychange', handleVisibilityChange);
-    load(); // also wakes a sleeping Render instance as early as possible
+    load();
 
     return () => {
       isActive = false;
-      clearTimeout(fallbackTimerId);
+      clearTimeout(noCountTimerId);
       clearTimeout(pollTimerId);
       controller?.abort();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
-  }, [fallbackCount]);
+  }, [isEnabled]);
 
-  return stats;
+  return isEnabled ? stats : OFF;
 }

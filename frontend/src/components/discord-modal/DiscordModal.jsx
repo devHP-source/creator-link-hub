@@ -1,12 +1,20 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import logoUrl from '../../assets/brand/logo.jpg';
 import { wakeServer } from '../../api/client.js';
+import { ROUTES } from '../../config/routes.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
 import { FAILURE_REASON, INVITE_PHASE, useDiscordInvite } from '../../hooks/useDiscordInvite.js';
+import { formatRich } from '../../i18n/formatRich.js';
 import TurnstileWidget from '../turnstile-widget/TurnstileWidget.jsx';
 import './DiscordModal.css';
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? '';
+
+// Step 1 (consent) is shown on every open. The Turnstile widget, and with it the only request to
+// Cloudflare, exists only in step 2, after "Continue". The choice lives in this component's state
+// only (never stored), so closing the modal always starts again at step 1.
+const STEP = Object.freeze({ consent: 'consent', check: 'check' });
 
 const FOCUSABLE_SELECTOR = 'a[href], button, iframe, [tabindex]:not([tabindex="-1"])';
 
@@ -58,16 +66,20 @@ function trapTab(event, container) {
 
 // Mounted only while open. Native <dialog> with showModal(): top layer, inert page behind it.
 // returnFocusRef: element that gets focus back on close (the Discord pill or card).
-export default function DiscordModal({ brandName, onClose, returnFocusRef }) {
+// contactEmail: the alternative for visitors who prefer not to run the security check.
+export default function DiscordModal({ brandName, contactEmail, onClose, returnFocusRef }) {
   const { language, t } = useTranslation();
   const invite = useDiscordInvite();
+  const [step, setStep] = useState(STEP.consent);
   const [widgetResetKey, setWidgetResetKey] = useState(0);
   const dialogRef = useRef(null);
   const joinLinkRef = useRef(null);
+  const titleRef = useRef(null);
   const pointerDownOnBackdropRef = useRef(false);
   const phaseRef = useRef(invite.phase);
   const titleId = useId();
   const statusId = useId();
+  const consentTextId = useId();
 
   useLayoutEffect(() => {
     phaseRef.current = invite.phase;
@@ -87,6 +99,10 @@ export default function DiscordModal({ brandName, onClose, returnFocusRef }) {
   useEffect(() => {
     if (invite.phase === INVITE_PHASE.verified) joinLinkRef.current?.focus();
   }, [invite.phase]);
+
+  useEffect(() => {
+    if (step === STEP.check) titleRef.current?.focus();
+  }, [step]);
 
   const { verify, fail, reset } = invite;
 
@@ -155,6 +171,7 @@ export default function DiscordModal({ brandName, onClose, returnFocusRef }) {
       className="discord-modal"
       aria-modal="true"
       aria-labelledby={titleId}
+      aria-describedby={step === STEP.consent ? consentTextId : undefined}
       onClose={handleNativeClose}
       onPointerDown={handlePointerDown}
       onClick={handleClick}
@@ -171,45 +188,84 @@ export default function DiscordModal({ brandName, onClose, returnFocusRef }) {
         </button>
 
         <img className="discord-modal__avatar" src={logoUrl} alt="" />
-        <h2 id={titleId} className="discord-modal__title">
+        <h2 id={titleId} ref={titleRef} className="discord-modal__title" tabIndex={-1}>
           {t('discordModal.title', { brand: brandName })}
         </h2>
-        <p className="discord-modal__hint">{t('discordModal.opensIn')}</p>
 
-        <TurnstileWidget
-          siteKey={TURNSTILE_SITE_KEY}
-          language={language}
-          resetKey={widgetResetKey}
-          onToken={handleToken}
-          onError={handleWidgetError}
-        />
-
-        <p id={statusId} className="discord-modal__status" role="status">
-          {t(statusKey)}
-        </p>
-
-        {isVerified ? (
-          <a
-            ref={joinLinkRef}
-            className="discord-modal__action"
-            href={invite.inviteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t('discordModal.join')}
-            <span className="visually-hidden"> {t('linkPill.opensInNewTab')}</span>
-          </a>
+        {step === STEP.consent ? (
+          <>
+            <p id={consentTextId} className="discord-modal__text">
+              {t('discordModal.consentText')}
+            </p>
+            <button
+              type="button"
+              className="discord-modal__action"
+              onClick={() => setStep(STEP.check)}
+            >
+              {t('discordModal.continue')}
+            </button>
+            <Link className="discord-modal__link discord-modal__hint" to={ROUTES.privacy}>
+              {t('discordModal.privacyLink')}
+            </Link>
+            <p className="discord-modal__hint">
+              {formatRich(t('discordModal.alternative'), {
+                email: (
+                  <a className="discord-modal__link" href={`mailto:${contactEmail}`}>
+                    {contactEmail}
+                  </a>
+                ),
+              })}
+            </p>
+          </>
         ) : (
-          
-          <button // One button for both states, so focus stays on it after "Try Again".
-            type="button"
-            className={`discord-modal__action${isFailed ? '' : ' discord-modal__action--inactive'}`}
-            aria-disabled={isFailed ? undefined : 'true'}
-            aria-describedby={isFailed ? undefined : statusId}
-            onClick={isFailed ? handleTryAgain : undefined}
-          >
-            {t(isFailed ? 'discordModal.tryAgain' : 'discordModal.join')}
-          </button>
+          <>
+            <p className="discord-modal__hint">{t('discordModal.opensIn')}</p>
+
+            <TurnstileWidget
+              siteKey={TURNSTILE_SITE_KEY}
+              language={language}
+              resetKey={widgetResetKey}
+              onToken={handleToken}
+              onError={handleWidgetError}
+            />
+
+            <p className="discord-modal__hint">
+              {formatRich(t('discordModal.securityCheck'), {
+                privacy: (
+                  <Link className="discord-modal__link" to={ROUTES.privacy}>
+                    {t('discordModal.privacyLink')}
+                  </Link>
+                ),
+              })}
+            </p>
+
+            <p id={statusId} className="discord-modal__status" role="status">
+              {t(statusKey)}
+            </p>
+
+            {isVerified ? (
+              <a
+                ref={joinLinkRef}
+                className="discord-modal__action"
+                href={invite.inviteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('discordModal.join')}
+                <span className="visually-hidden"> {t('linkPill.opensInNewTab')}</span>
+              </a>
+            ) : (
+              <button // One button for both states, so focus stays on it after "Try Again".
+                type="button"
+                className={`discord-modal__action${isFailed ? '' : ' discord-modal__action--inactive'}`}
+                aria-disabled={isFailed ? undefined : 'true'}
+                aria-describedby={isFailed ? undefined : statusId}
+                onClick={isFailed ? handleTryAgain : undefined}
+              >
+                {t(isFailed ? 'discordModal.tryAgain' : 'discordModal.join')}
+              </button>
+            )}
+          </>
         )}
       </div>
     </dialog>

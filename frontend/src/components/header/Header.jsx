@@ -2,11 +2,12 @@ import logoUrl from '../../assets/brand/logo.jpg';
 import LanguageToggle from '../language-toggle/LanguageToggle.jsx';
 import './Header.css';
 
-export default function Header({ brandName }) {
+// brandTag: 'h1' on the home page; another tag where the page has its own h1 (legal pages).
+export default function Header({ brandName, brandTag: BrandTag = 'h1' }) {
   return (
     <header className="header">
       <img className="header__avatar" src={logoUrl} alt="" />
-      <h1 className="header__brand">{brandName}</h1>
+      <BrandTag className="header__brand">{brandName}</BrandTag>
       <LanguageToggle />
     </header>
   );

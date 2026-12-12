@@ -22,14 +22,15 @@ function Chevron() {
 }
 
 /* Three kinds of pill:
-* - link: platform.url opens in a new tab;
-* - action: onActivate is set, an enabled button that opens a dialog (Discord);
-* - disabled: an aria-disabled button, so it stays focusable and the badge is announced.
-* badge: a string (shown as a StatusBadge) or a ready element (e.g. a badge skeleton).
-* muted: label and icon in the muted ink (Discord full / coming soon).
-* meta: optional element shown after the label, e.g. the live subscriber count.
-*/
+ * - link: platform.url opens in a new tab;
+ * - action: onActivate is set, an enabled button that opens a dialog (Discord);
+ * - disabled: an aria-disabled button, so it stays focusable and the badge is announced.
+ * badge: a string (shown as a StatusBadge) or a ready element (e.g. a badge skeleton).
+ * muted: label and icon in the muted ink (Discord full / coming soon).
+ * meta: optional element shown after the label, e.g. the live subscriber count.
+ */
 export default function LinkPill({
+  ref = null,
   platform,
   revealIndex = 0,
   disabled = false,
@@ -81,6 +82,7 @@ export default function LinkPill({
   if (isLink) {
     return (
       <a
+        ref={ref}
         className={className}
         style={style}
         href={platform.url}
@@ -94,6 +96,7 @@ export default function LinkPill({
 
   return (
     <button
+      ref={ref}
       type="button"
       className={className}
       style={style}

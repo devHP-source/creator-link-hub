@@ -3,7 +3,7 @@ export const site = {
   author: 'Gideon Paulo Alipio Del Poso',
   bio: 'Vlogs | Gaming | Entertainment | Music | Streamer', // same in every language
   contactEmail: 'pauhdfilms.contact@gmail.com',
-  fallbackSubscribers: 11600, // shown if the API is slow or down; update by hand occasionally
+  termsVersion: '2026-12-11', // "Last updated" date of the Terms; changing it asks visitors to agree again
   platforms: [
     {
       id: 'youtube',

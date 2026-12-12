@@ -7,6 +7,7 @@ import { useDiscordStatus } from '../hooks/useDiscordStatus.js';
 import { useLatestVideo } from '../hooks/useLatestVideo.js';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
 import { useMinimumDelay } from '../hooks/useMinimumDelay.js';
+import { useTermsAcceptance } from '../hooks/useTermsAcceptance.js';
 import { useYouTubeStats } from '../hooks/useYouTubeStats.js';
 import Background from '../components/background/Background.jsx';
 import Header from '../components/header/Header.jsx';
@@ -14,17 +15,23 @@ import BentoGrid from '../components/bento-grid/BentoGrid.jsx';
 import LinkList from '../components/link-list/LinkList.jsx';
 import Footer from '../components/footer/Footer.jsx';
 import DiscordModal from '../components/discord-modal/DiscordModal.jsx';
+import TermsNotice from '../components/terms-notice/TermsNotice.jsx';
 import './HomePage.css';
 
 export default function HomePage() {
+  // Nothing is requested from the YouTube API routes until the visitor agrees to the Terms.
+  const terms = useTermsAcceptance();
   // Fetched once here so the mobile list and the desktop grid share one poller.
-  const youtubeStats = useYouTubeStats(site.fallbackSubscribers);
+  const youtubeStats = useYouTubeStats(terms.isAccepted);
   const discordStatus = useDiscordStatus();
   const isReady = useMinimumDelay(SKELETON_MIN_MS); // here, so resizing never replays the skeletons
   const isDesktop = useMediaQuery(DESKTOP_MEDIA_QUERY);
-  const latestVideo = useLatestVideo(isDesktop);
+  const latestVideo = useLatestVideo(isDesktop && terms.isAccepted);
   const [isDiscordModalOpen, setIsDiscordModalOpen] = useState(false);
   const discordTriggerRef = useRef(null);
+  const youtubeLinkRef = useRef(null); // focus lands here after the agreement notice closes
+  const [noticeHeight, setNoticeHeight] = useState(0);
+  const isNoticeOpen = !terms.isAccepted && !terms.isDismissed;
 
   // The clicked element gets focus back on close (Safari does not focus buttons on click).
   const openDiscordModal = useCallback((event) => {
@@ -34,21 +41,46 @@ export default function HomePage() {
 
   const closeDiscordModal = useCallback(() => setIsDiscordModalOpen(false), []);
 
+  const { accept, dismiss } = terms;
+  const handleAgree = useCallback(() => {
+    accept();
+    youtubeLinkRef.current?.focus();
+  }, [accept]);
+  const handleNotNow = useCallback(() => {
+    dismiss();
+    youtubeLinkRef.current?.focus();
+  }, [dismiss]);
+
   const platformProps = {
     platforms: site.platforms,
     isReady,
     youtubeStats,
     discordStatus,
     onDiscordOpen: openDiscordModal,
+    youtubeLinkRef,
   };
+
+  // While the notice is open, the page reserves the space it covers, so nothing stays hidden.
+  const pageStyle = noticeHeight
+    ? { '--notice-space': `calc(${noticeHeight}px + var(--notice-offset))` }
+    : undefined;
 
   return (
     <>
       <Background />
-      <div className="page home-page">
+      <div className="page home-page" style={pageStyle}>
         {/* Only one layout is in the page, so nothing is announced or focusable twice. */}
         {!isDesktop && <Header brandName={site.brandName} />}
         <main className="home-page__main">
+          {/* Before the list or grid in the DOM, so keyboard and screen reader users meet it early. */}
+          {isReady && (
+            <TermsNotice
+              isOpen={isNoticeOpen}
+              onAgree={handleAgree}
+              onNotNow={handleNotNow}
+              onHeightChange={setNoticeHeight}
+            />
+          )}
           {isDesktop ? (
             <BentoGrid
               brandName={site.brandName}
@@ -65,6 +97,7 @@ export default function HomePage() {
       {isDiscordModalOpen && discordStatus === DISCORD_STATUS.open && (
         <DiscordModal
           brandName={site.brandName}
+          contactEmail={site.contactEmail}
           onClose={closeDiscordModal}
           returnFocusRef={discordTriggerRef}
         />
