@@ -10,6 +10,7 @@ const THUMBNAIL_MAX_BYTES = 1024 * 1024;
 const STATS_TTL_MS = 5 * 60 * 1000;
 const LATEST_VIDEO_TTL_MS = 10 * 60 * 1000;
 const THUMBNAIL_TTL_MS = 6 * 60 * 60 * 1000; // the owner can change it after uploading
+const MAX_STALE_MS = 24 * 60 * 60 * 1000; // YouTube data is never kept or served past this age
 const FAILURE_BACKOFF_MS = 60 * 1000; // after a failure, wait before calling YouTube again
 const REQUEST_TIMEOUT_MS = 5 * 1000;
 
@@ -64,6 +65,8 @@ export function createYouTubeService({
   handle,
   fetchImpl = globalThis.fetch,
   now = Date.now,
+  setTimer,
+  clearTimer,
   logger = console,
 }) {
   // Both are resolved from the handle on the first successful channels call.
@@ -76,9 +79,12 @@ export function createYouTubeService({
       name,
       load,
       ttlMs,
+      maxStaleMs: MAX_STALE_MS,
       failureBackoffMs: FAILURE_BACKOFF_MS,
       describeError,
       now,
+      setTimer,
+      clearTimer,
       logger,
     });
   }

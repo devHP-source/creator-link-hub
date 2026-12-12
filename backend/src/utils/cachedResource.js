@@ -4,16 +4,20 @@ const CACHE_KEY = 'value';
 
 // One remote value kept in memory: served fresh until ttlMs, then loaded again. If loading fails,
 // the last good value is returned as stale and the next attempt waits failureBackoffMs.
+// maxStaleMs is the hard ceiling: an older value is dropped from memory and never served.
 export function createCachedResource({
   name,
   load,
   ttlMs,
+  maxStaleMs,
   failureBackoffMs,
   describeError,
   now = Date.now,
+  setTimer,
+  clearTimer,
   logger = console,
 }) {
-  const cache = createMemoryCache({ ttlMs, now });
+  const cache = createMemoryCache({ ttlMs, maxAgeMs: maxStaleMs, now, setTimer, clearTimer });
   let inFlight = null;
   let lastFailureAt = null;
 
