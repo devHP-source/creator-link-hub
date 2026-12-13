@@ -21,8 +21,8 @@
   cursor: default;
   -webkit-tap-highlight-color: transparent;
   transition:
-    scale var(--dur-fast) var(--ease-spring),
-    box-shadow var(--dur-fast) var(--ease-out);
+    scale var(--dur-hover) var(--ease-out),
+    transform var(--dur-base) var(--ease-spring);
   animation: bento-tile-reveal var(--dur-reveal) var(--ease-out) backwards;
   animation-delay: calc(var(--reveal-index, 0) * var(--stagger-reveal));
 }
@@ -63,32 +63,57 @@
   cursor: pointer;
 }
 
-@media (hover: hover) {
+/* The glow sits on its own layer so only its opacity animates, never box-shadow. */
+.bento-tile--interactive::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--tile-glow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-hover) var(--ease-out);
+}
+
+/* Only real pointers hover, so a touch screen never leaves a stuck hover. */
+@media (hover: hover) and (pointer: fine) {
   .bento-tile--interactive:hover {
-    box-shadow: var(--tile-glow);
     scale: var(--scale-tile-hover);
+  }
+
+  .bento-tile--interactive:hover::after {
+    opacity: 1;
+  }
+
+  /* Pressed while lifted: the visible size is still --scale-active. */
+  .bento-tile--interactive:hover:active {
+    transform: scale(calc(var(--scale-active) / var(--scale-tile-hover)));
   }
 }
 
-.bento-tile--interactive:focus-visible {
-  box-shadow: var(--tile-glow);
-  scale: var(--scale-tile-hover);
+/* Focus shows the glow without the lift. */
+.bento-tile--interactive:focus-visible::after {
+  opacity: 1;
 }
 
 .bento-tile--interactive:active {
-  scale: var(--scale-active);
+  transform: scale(var(--scale-active));
+  transition:
+    scale var(--dur-hover) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
 }
 
 /* Accessibility media queries (tokens handle durations, scales and colors). */
 @media (prefers-reduced-motion: reduce) {
-  .bento-tile {
+  .bento-tile,
+  .bento-tile--interactive::after {
     animation: none;
     transition: none;
   }
 }
 
 /* The glow tokens are `none` under more contrast; show a solid outline on hover instead. */
-@media (prefers-contrast: more) and (hover: hover) {
+@media (prefers-contrast: more) and (hover: hover) and (pointer: fine) {
   .bento-tile--interactive:hover {
     outline: var(--focus-ring-width) solid var(--color-apricot);
     outline-offset: var(--focus-ring-offset);

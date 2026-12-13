@@ -26,7 +26,7 @@
   --color-cream-soft: rgba(245, 237, 230, 0.85); /* secondary text on dark tiles */
   --color-cream-disabled: rgba(245, 237, 230, 0.6); /* Discord tile: full / coming soon */
   --color-tile-border: rgba(245, 237, 230, 0.12); /* brand tile edge */
-  --color-toggle-track: rgba(0, 0, 0, 0.25); /* segmented EN/IT toggle */
+  --color-toggle-track: rgba(245, 237, 230, 0.1); /* cream at 10%: segmented EN/IT toggle */
   --color-thumbnail: #2a1517; /* behind the video thumbnail */
   --color-notice-surface: var(
     --color-glass-solid
@@ -135,8 +135,12 @@
   --focus-ring-width: 2px;
   --focus-ring-offset: 3px;
   --scale-hover: 1.02;
-  --scale-tile-hover: 1.015;
+  --scale-pill-hover: 1.015;
+  --scale-tile-hover: 1.01;
   --scale-active: 0.98;
+  --scale-toggle-stretch: 1.25; /* peak stretch of the sliding EN/IT indicator */
+  --scale-toggle-squash: 0.95; /* indicator width at the overshoot, just before it settles */
+  --toggle-overshoot: 0.05; /* how far past the target the indicator settles, in button widths */
   --border-width-contrast: 0px; /* 2px under prefers-contrast: more */
   --border-width-forced: 1px; /* pill outline under forced-colors: active */
   --border-width-hairline: 1px; /* modal edge and modal buttons */
@@ -147,8 +151,11 @@
 
   --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-press: 100ms;
   --dur-fast: 150ms;
   --dur-base: 250ms;
+  --dur-hover: 280ms;
+  --dur-toggle: 420ms;
   --dur-reveal: 450ms;
   --stagger-reveal: 40ms;
   --reveal-distance: 12px;
@@ -163,8 +170,15 @@
     --stagger-reveal: 0ms;
     --reveal-distance: 0px;
     --scale-hover: 1;
+    --dur-press: 0ms;
+    --dur-hover: 0ms;
+    --dur-toggle: 0ms;
+    --scale-pill-hover: 1;
     --scale-tile-hover: 1;
     --scale-active: 1;
+    --scale-toggle-stretch: 1;
+    --scale-toggle-squash: 1;
+    --toggle-overshoot: 0;
   }
 }
 

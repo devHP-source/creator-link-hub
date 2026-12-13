@@ -25,21 +25,128 @@
   opacity: 1;
 }
 
-@media (hover: hover) {
+/* Only real pointers hover, so a tap on a phone never leaves a stuck hover. */
+@media (hover: hover) and (pointer: fine) {
   .language-toggle__button:hover {
     opacity: 1;
   }
 }
 
+/* Desktop brand tile: segmented control with a sliding apricot indicator. */
 .language-toggle--segmented {
+  position: relative;
+  display: grid;
+  grid-auto-columns: 1fr; /* equal buttons at any text size, so one step = one button */
+  grid-auto-flow: column;
   padding: var(--space-1);
+  /* 0px by default, 2px under more contrast. The indicator is positioned in the padding box,
+     so the border never shifts it. */
+  border: var(--border-width-contrast) solid var(--color-cream);
   border-radius: var(--radius-pill);
   background-color: var(--color-toggle-track);
 }
 
+.language-toggle--segmented .language-toggle__button {
+  position: relative; /* above the indicator */
+  transition:
+    color var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+
 .language-toggle--segmented .language-toggle__button[aria-pressed='true'] {
-  background-color: var(--color-apricot);
   color: var(--color-ink);
+}
+
+.language-toggle__indicator {
+  --toggle-step: calc(100% + var(--space-1));
+  --toggle-to-x: calc(var(--toggle-index) * var(--toggle-step));
+  --toggle-from-x: calc(var(--toggle-from) * var(--toggle-step));
+  --toggle-overshoot-x: calc(var(--toggle-overshoot) * var(--toggle-step));
+
+  position: absolute;
+  inset-block: var(--space-1);
+  left: var(--space-1);
+  /* Two buttons: track minus both paddings and the gap, halved. */
+  width: calc((100% - 3 * var(--space-1)) / 2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-apricot);
+  translate: var(--toggle-to-x) 0;
+}
+
+/* The stretch grows from the trailing edge, so it always points the way the indicator moves. */
+.language-toggle__indicator--forward {
+  transform-origin: left center;
+  animation: language-toggle-slide-forward var(--dur-toggle) both;
+}
+
+.language-toggle__indicator--backward {
+  transform-origin: right center;
+  animation: language-toggle-slide-backward var(--dur-toggle) both;
+}
+
+/* `translate` and `scale` have their own keyframes: each property only blends between the
+   keyframes that name it. The travel is one --ease-out glide to a slight overshoot, then
+   --ease-spring settles it back; it only stops at the overshoot. The stretch peaks at 15%:
+   later, the leading edge leaves the track padding. */
+@keyframes language-toggle-slide-forward {
+  0% {
+    translate: var(--toggle-from-x) 0;
+    scale: 1 1;
+    animation-timing-function: var(--ease-out);
+  }
+  15% {
+    scale: var(--scale-toggle-stretch) 1;
+    animation-timing-function: var(--ease-out);
+  }
+  75% {
+    translate: calc(var(--toggle-to-x) + var(--toggle-overshoot-x)) 0;
+    scale: var(--scale-toggle-squash) 1;
+    animation-timing-function: var(--ease-spring);
+  }
+  100% {
+    translate: var(--toggle-to-x) 0;
+    scale: 1 1;
+  }
+}
+
+@keyframes language-toggle-slide-backward {
+  0% {
+    translate: var(--toggle-from-x) 0;
+    scale: 1 1;
+    animation-timing-function: var(--ease-out);
+  }
+  15% {
+    scale: var(--scale-toggle-stretch) 1;
+    animation-timing-function: var(--ease-out);
+  }
+  75% {
+    translate: calc(var(--toggle-to-x) - var(--toggle-overshoot-x)) 0;
+    scale: var(--scale-toggle-squash) 1;
+    animation-timing-function: var(--ease-spring);
+  }
+  100% {
+    translate: var(--toggle-to-x) 0;
+    scale: 1 1;
+  }
+}
+
+/* Under more contrast the inactive label is full strength too. */
+@media (prefers-contrast: more) {
+  .language-toggle--segmented .language-toggle__button {
+    opacity: 1;
+  }
+}
+
+/* The indicator jumps; labels swap instantly. */
+@media (prefers-reduced-motion: reduce) {
+  .language-toggle__indicator {
+    animation: none;
+  }
+
+  .language-toggle__button,
+  .language-toggle--segmented .language-toggle__button {
+    transition: none;
+  }
 }
 
 /* Forced colors drop the apricot text, so the active language gets a system highlight instead. */
@@ -47,6 +154,18 @@
   .language-toggle__button[aria-pressed='true'] {
     forced-color-adjust: none;
     background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .language-toggle__indicator {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+
+  /* The indicator carries the highlight, so it can still slide. The color is repeated here
+     because the segmented ink rule above is more specific than the generic rule. */
+  .language-toggle--segmented .language-toggle__button[aria-pressed='true'] {
+    background-color: transparent;
     color: HighlightText;
   }
 }

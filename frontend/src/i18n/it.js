@@ -6,7 +6,7 @@ export const it = {
     opensInNewTab: '(si apre in una nuova scheda)',
   },
   taglines: {
-    tiktok: 'Dirette e clip',
+    tiktok: 'Dirette e Clip',
     instagram: 'Dietro le quinte',
     facebook: 'Novità e aggiornamenti',
     discord: 'Entra nella community',
@@ -20,7 +20,7 @@ export const it = {
   youtube: {
     subscribers: 'iscritti',
     subscribersLabel: 'iscritti su YouTube', // under the count on the desktop tile
-    attribution: 'Dati di YouTube API Services', // desktop tile, only while YouTube data is shown
+    attribution: 'Dati dal YouTube API Services', // desktop tile, only while YouTube data is shown
     // Mobile, below the last pill: names the count, since it stands away from the pill.
     attributionMobile: 'Numero di iscritti YouTube fornito da YouTube API Services',
   },

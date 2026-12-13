@@ -1,5 +1,6 @@
 .link-pill {
   container: link-pill / inline-size;
+  position: relative;
   display: flex;
   align-items: center;
   width: 100%;
@@ -17,9 +18,11 @@
   text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  /* Two properties, two easings: `scale` is the hover lift (glides, no overshoot) and
+     `transform` is the press (springs back on release). */
   transition:
-    scale var(--dur-fast) var(--ease-spring),
-    box-shadow var(--dur-fast) var(--ease-out);
+    scale var(--dur-hover) var(--ease-out),
+    transform var(--dur-base) var(--ease-spring);
   animation: link-pill-reveal var(--dur-reveal) var(--ease-out) backwards;
   animation-delay: calc(var(--reveal-index, 0) * var(--stagger-reveal));
 }
@@ -92,20 +95,44 @@
   }
 }
 
-@media (hover: hover) {
+/* The glow sits on its own layer so only its opacity animates, never box-shadow. */
+.link-pill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-glow-apricot);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-hover) var(--ease-out);
+}
+
+/* Only real pointers hover, so a tap on a phone never leaves a stuck hover. */
+@media (hover: hover) and (pointer: fine) {
   .link-pill:not(.link-pill--disabled):hover {
-    box-shadow: var(--shadow-glow-apricot);
-    scale: var(--scale-hover);
+    scale: var(--scale-pill-hover);
+  }
+
+  .link-pill:not(.link-pill--disabled):hover::after {
+    opacity: 1;
+  }
+
+  /* Pressed while lifted: the visible size is still --scale-active. */
+  .link-pill:not(.link-pill--disabled):hover:active {
+    transform: scale(calc(var(--scale-active) / var(--scale-pill-hover)));
   }
 }
 
-.link-pill:not(.link-pill--disabled):focus-visible {
-  box-shadow: var(--shadow-glow-apricot);
-  scale: var(--scale-hover);
+/* Focus shows the glow without the lift. */
+.link-pill:not(.link-pill--disabled):focus-visible::after {
+  opacity: 1;
 }
 
 .link-pill:not(.link-pill--disabled):active {
-  scale: var(--scale-active);
+  transform: scale(var(--scale-active));
+  transition:
+    scale var(--dur-hover) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
 }
 
 .link-pill--disabled {
@@ -119,14 +146,15 @@
 
 /* Accessibility media queries (tokens handle durations, scales and opacity). */
 @media (prefers-reduced-motion: reduce) {
-  .link-pill {
+  .link-pill,
+  .link-pill::after {
     animation: none;
     transition: none;
   }
 }
 
 /* The glow token is `none` under more contrast; show a solid outline on hover instead. */
-@media (prefers-contrast: more) and (hover: hover) {
+@media (prefers-contrast: more) and (hover: hover) and (pointer: fine) {
   .link-pill:not(.link-pill--disabled):hover {
     outline: var(--focus-ring-width) solid var(--color-apricot);
     outline-offset: var(--focus-ring-offset);
