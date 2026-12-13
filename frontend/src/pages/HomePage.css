@@ -4,7 +4,7 @@
   gap: var(--space-8);
   min-height: 100vh;
   min-height: 100dvh;
-  /* --notice-space: set while the agreement notice covers the bottom of the page (HomePage.jsx). */
+  /* --notice-space: set on <html> while the agreement notice covers the bottom of the page. */
   padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom) + var(--notice-space, 0px));
 }
 

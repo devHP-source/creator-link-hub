@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo } from 'react';
 import { Link } from 'react-router';
 import { ROUTES } from '../../config/routes.js';
 import { siteUrl } from '../../config/siteUrl.js';
+import { usePageFocus } from '../../hooks/usePageFocus.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
 import { parseLegalBlocks, parseLegalInline } from '../../utils/legalMarkup.js';
 import Background from '../background/Background.jsx';
@@ -56,12 +57,17 @@ function InlineText({ text, opensInNewTab }) {
   });
 }
 
-function Block({ block, opensInNewTab }) {
+// headingRef: the title takes focus after an in-app navigation (usePageFocus).
+function Block({ block, opensInNewTab, headingRef }) {
   const inline = (text) => <InlineText text={text} opensInNewTab={opensInNewTab} />;
 
   switch (block.type) {
     case 'title':
-      return <h1 className="legal-document__title">{inline(block.text)}</h1>;
+      return (
+        <h1 ref={headingRef} className="legal-document__title" tabIndex={-1}>
+          {inline(block.text)}
+        </h1>
+      );
     case 'heading':
       return <h2 className="legal-document__heading">{inline(block.text)}</h2>;
     case 'subheading':
@@ -86,6 +92,7 @@ export default function LegalDocument({ source, brandName }) {
   const blocks = useMemo(() => parseLegalBlocks(source), [source]);
   const title = blocks.find((block) => block.type === 'title')?.text ?? '';
   const opensInNewTab = t('linkPill.opensInNewTab');
+  const headingRef = usePageFocus();
 
   // Footer links are at the bottom of the previous page: start reading from the top.
   useLayoutEffect(() => {
@@ -112,7 +119,12 @@ export default function LegalDocument({ source, brandName }) {
           </Link>
           <article className="legal-document__article">
             {blocks.map((block, index) => (
-              <Block key={index} block={block} opensInNewTab={opensInNewTab} />
+              <Block
+                key={index}
+                block={block}
+                opensInNewTab={opensInNewTab}
+                headingRef={headingRef}
+              />
             ))}
           </article>
         </main>

@@ -5,6 +5,10 @@
   left: 50%;
   z-index: 1;
   width: min(var(--notice-max-width), 100% - 2 * var(--notice-offset));
+  max-height: calc(100vh - 2 * var(--notice-offset));
+  max-height: calc(100dvh - 2 * var(--notice-offset));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   translate: -50% 0;
   container-type: inline-size;
   display: flex;

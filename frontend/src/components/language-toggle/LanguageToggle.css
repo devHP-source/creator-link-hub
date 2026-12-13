@@ -42,8 +42,9 @@
   color: var(--color-ink);
 }
 
+/* Forced colors drop the apricot text, so the active language gets a system highlight instead. */
 @media (forced-colors: active) {
-  .language-toggle--segmented .language-toggle__button[aria-pressed='true'] {
+  .language-toggle__button[aria-pressed='true'] {
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;

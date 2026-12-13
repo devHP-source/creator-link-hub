@@ -142,4 +142,13 @@
     forced-color-adjust: none;
     background-color: CanvasText;
   }
+
+  /* Discord full / coming soon: shown as disabled, like the desktop tile. */
+  .link-pill--muted {
+    color: GrayText;
+  }
+
+  .link-pill--muted .link-pill__icon {
+    background-color: GrayText;
+  }
 }

@@ -19,3 +19,10 @@
   background-color: var(--color-discord-blurple);
   color: var(--color-white);
 }
+
+/* The fill is dropped here; an outline keeps the badge a badge, not loose text. */
+@media (forced-colors: active) {
+  .status-badge {
+    border: var(--border-width-forced) solid CanvasText;
+  }
+}

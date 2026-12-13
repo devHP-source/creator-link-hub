@@ -22,7 +22,7 @@ export const it = {
     subscribersLabel: 'iscritti su YouTube', // under the count on the desktop tile
     attribution: 'Dati di YouTube API Services', // desktop tile, only while YouTube data is shown
     // Mobile, below the last pill: names the count, since it stands away from the pill.
-    attributionMobile: 'Numero di iscritti YouTube sono dati di YouTube API Services',
+    attributionMobile: 'Numero di iscritti YouTube fornito da YouTube API Services',
   },
   // Legal microcopy: final wording, never reword. {name} placeholders become links.
   termsNotice: {

@@ -39,6 +39,24 @@ export default function TermsNotice({ isOpen, onAgree, onNotNow, onHeightChange 
     return () => observer.disconnect();
   }, [isOpen, isRendered, onHeightChange]);
 
+  // Browsers only scroll a focused element that is outside the viewport; one inside it but under
+  // this fixed card stays hidden. Scroll it clear, leaving the same gap as below the card.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    function handleFocusIn(event) {
+      const notice = noticeRef.current;
+      if (!notice || notice.contains(event.target)) return;
+      const target = event.target.getBoundingClientRect();
+      const card = notice.getBoundingClientRect();
+      if (target.bottom <= card.top || target.top >= card.bottom) return;
+      window.scrollBy(0, target.bottom - card.top + (window.innerHeight - card.bottom));
+    }
+
+    document.addEventListener('focusin', handleFocusIn);
+    return () => document.removeEventListener('focusin', handleFocusIn);
+  }, [isOpen]);
+
   function handleAnimationEnd(event) {
     if (!isOpen && event.target === event.currentTarget) setIsRendered(false);
   }

@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { site } from '../config/site.js';
 import { DISCORD_STATUS } from '../config/discord.js';
 import { DESKTOP_MEDIA_QUERY } from '../config/layout.js';
@@ -7,6 +7,7 @@ import { useDiscordStatus } from '../hooks/useDiscordStatus.js';
 import { useLatestVideo } from '../hooks/useLatestVideo.js';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
 import { useMinimumDelay } from '../hooks/useMinimumDelay.js';
+import { usePageFocus } from '../hooks/usePageFocus.js';
 import { useTermsAcceptance } from '../hooks/useTermsAcceptance.js';
 import { useYouTubeStats } from '../hooks/useYouTubeStats.js';
 import Background from '../components/background/Background.jsx';
@@ -30,6 +31,7 @@ export default function HomePage() {
   const [isDiscordModalOpen, setIsDiscordModalOpen] = useState(false);
   const discordTriggerRef = useRef(null);
   const youtubeLinkRef = useRef(null); // focus lands here after the agreement notice closes
+  const headingRef = usePageFocus(); // the brand name, after navigating back from another page
   const [noticeHeight, setNoticeHeight] = useState(0);
   const isNoticeOpen = !terms.isAccepted && !terms.isDismissed;
 
@@ -61,16 +63,21 @@ export default function HomePage() {
   };
 
   // While the notice is open, the page reserves the space it covers, so nothing stays hidden.
-  const pageStyle = noticeHeight
-    ? { '--notice-space': `calc(${noticeHeight}px + var(--notice-offset))` }
-    : undefined;
+  // Set on <html>: the page padding uses it, and so does scroll-padding, so an element reached
+  // with Tab is scrolled clear of the notice instead of under it.
+  useLayoutEffect(() => {
+    if (!noticeHeight) return undefined;
+    const root = document.documentElement;
+    root.style.setProperty('--notice-space', `calc(${noticeHeight}px + var(--notice-offset))`);
+    return () => root.style.removeProperty('--notice-space');
+  }, [noticeHeight]);
 
   return (
     <>
       <Background />
-      <div className="page home-page" style={pageStyle}>
+      <div className="page home-page">
         {/* Only one layout is in the page, so nothing is announced or focusable twice. */}
-        {!isDesktop && <Header brandName={site.brandName} />}
+        {!isDesktop && <Header brandName={site.brandName} headingRef={headingRef} />}
         <main className="home-page__main">
           {/* Before the list or grid in the DOM, so keyboard and screen reader users meet it early. */}
           {isReady && (
@@ -86,6 +93,7 @@ export default function HomePage() {
               brandName={site.brandName}
               bio={site.bio}
               latestVideo={latestVideo}
+              headingRef={headingRef}
               {...platformProps}
             />
           ) : (

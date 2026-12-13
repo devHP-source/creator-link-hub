@@ -25,6 +25,13 @@
   text-underline-offset: var(--underline-offset);
 }
 
+/* The footnote font is tiny on purpose; the tap area still reaches the 24px minimum. */
+.footer__text--small .footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-size-min);
+}
+
 @media (prefers-contrast: more) {
   .footer__text {
     opacity: 1;

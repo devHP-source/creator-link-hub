@@ -46,7 +46,7 @@
   --font-size-small: 0.8125rem; /* 13px: taglines, footer, hints */
   --font-size-badge: 0.75rem; /* 12px minimum */
   --font-size-notice: 0.9375rem; /* 15px: agreement notice text */
-  --font-size-footnote: 0.55rem; /* 12px: footer second line, YouTube attribution */
+  --font-size-footnote: 0.55rem; /* ~8.8px, owner's choice: footer second line, YouTube tile attribution */
   --font-size-display: 3.5rem; /* 56px: brand name on the desktop tile */
   --font-size-count-tile: 3.25rem; /* 52px: live count on the desktop tile */
   --font-size-tile-title: 1.5rem; /* 24px */
@@ -81,6 +81,7 @@
   --cq-pill-stack: 17em;
 
   --touch-target: 44px;
+  --target-size-min: 24px; /* WCAG 2.5.8 floor, for small standalone text links */
   --pill-height: 56px;
   --icon-size-pill: 24px;
   --icon-size-tile: 32px;

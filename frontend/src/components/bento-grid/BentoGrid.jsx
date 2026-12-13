@@ -21,6 +21,7 @@ export default function BentoGrid({
   discordStatus,
   onDiscordOpen,
   youtubeLinkRef,
+  headingRef = null,
 }) {
   const youtube = platforms.find((platform) => platform.live);
   const discord = platforms.find((platform) => platform.gated);
@@ -33,7 +34,11 @@ export default function BentoGrid({
     getPlatformItem(platform, { youtubeStats, discordStatus, onDiscordOpen });
 
   const slots = [
-    { id: 'brand', size: 'large', tile: <BrandTile brandName={brandName} bio={bio} /> },
+    {
+      id: 'brand',
+      size: 'large',
+      tile: <BrandTile brandName={brandName} bio={bio} headingRef={headingRef} />,
+    },
     {
       id: 'youtube',
       tile: (
