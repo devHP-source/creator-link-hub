@@ -135,9 +135,8 @@
   --focus-ring-width: 2px;
   --focus-ring-offset: 3px;
   --scale-hover: 1.02;
-  --scale-pill-hover: 1.015;
-  --scale-tile-hover: 1.01;
   --scale-active: 0.98;
+  --lift-hover: -2px; /* pill/tile hover lift: whole px via `translate`, never scale (blurs text) */
   --scale-toggle-stretch: 1.25; /* peak stretch of the sliding EN/IT indicator */
   --scale-toggle-squash: 0.95; /* indicator width at the overshoot, just before it settles */
   --toggle-overshoot: 0.05; /* how far past the target the indicator settles, in button widths */
@@ -173,8 +172,7 @@
     --dur-press: 0ms;
     --dur-hover: 0ms;
     --dur-toggle: 0ms;
-    --scale-pill-hover: 1;
-    --scale-tile-hover: 1;
+    --lift-hover: 0px;
     --scale-active: 1;
     --scale-toggle-stretch: 1;
     --scale-toggle-squash: 1;

@@ -20,8 +20,11 @@
   text-decoration: none;
   cursor: default;
   -webkit-tap-highlight-color: transparent;
+  /* Two properties, two easings: `translate` is the hover lift (glides, no overshoot) and
+     `transform` is the press (springs back on release). The reveal rises with `transform`, never
+     `translate`: an animation on `translate` would block the hover transition and make it jump. */
   transition:
-    scale var(--dur-hover) var(--ease-out),
+    translate var(--dur-hover) var(--ease-out),
     transform var(--dur-base) var(--ease-spring);
   animation: bento-tile-reveal var(--dur-reveal) var(--ease-out) backwards;
   animation-delay: calc(var(--reveal-index, 0) * var(--stagger-reveal));
@@ -30,7 +33,7 @@
 @keyframes bento-tile-reveal {
   from {
     opacity: 0;
-    translate: 0 var(--reveal-distance);
+    transform: translateY(var(--reveal-distance));
   }
 }
 
@@ -78,16 +81,11 @@
 /* Only real pointers hover, so a touch screen never leaves a stuck hover. */
 @media (hover: hover) and (pointer: fine) {
   .bento-tile--interactive:hover {
-    scale: var(--scale-tile-hover);
+    translate: 0 var(--lift-hover);
   }
 
   .bento-tile--interactive:hover::after {
     opacity: 1;
-  }
-
-  /* Pressed while lifted: the visible size is still --scale-active. */
-  .bento-tile--interactive:hover:active {
-    transform: scale(calc(var(--scale-active) / var(--scale-tile-hover)));
   }
 }
 
@@ -99,11 +97,11 @@
 .bento-tile--interactive:active {
   transform: scale(var(--scale-active));
   transition:
-    scale var(--dur-hover) var(--ease-out),
+    translate var(--dur-hover) var(--ease-out),
     transform var(--dur-press) var(--ease-out);
 }
 
-/* Accessibility media queries (tokens handle durations, scales and colors). */
+/* Accessibility media queries (tokens handle durations, lift, scales and colors). */
 @media (prefers-reduced-motion: reduce) {
   .bento-tile,
   .bento-tile--interactive::after {

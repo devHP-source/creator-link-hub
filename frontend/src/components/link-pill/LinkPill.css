@@ -18,10 +18,11 @@
   text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  /* Two properties, two easings: `scale` is the hover lift (glides, no overshoot) and
-     `transform` is the press (springs back on release). */
+  /* Two properties, two easings: `translate` is the hover lift (glides, no overshoot) and
+     `transform` is the press (springs back on release). The reveal rises with `transform`, never
+     `translate`: an animation on `translate` would block the hover transition and make it jump. */
   transition:
-    scale var(--dur-hover) var(--ease-out),
+    translate var(--dur-hover) var(--ease-out),
     transform var(--dur-base) var(--ease-spring);
   animation: link-pill-reveal var(--dur-reveal) var(--ease-out) backwards;
   animation-delay: calc(var(--reveal-index, 0) * var(--stagger-reveal));
@@ -30,7 +31,7 @@
 @keyframes link-pill-reveal {
   from {
     opacity: 0;
-    translate: 0 var(--reveal-distance);
+    transform: translateY(var(--reveal-distance));
   }
 }
 
@@ -110,16 +111,11 @@
 /* Only real pointers hover, so a tap on a phone never leaves a stuck hover. */
 @media (hover: hover) and (pointer: fine) {
   .link-pill:not(.link-pill--disabled):hover {
-    scale: var(--scale-pill-hover);
+    translate: 0 var(--lift-hover);
   }
 
   .link-pill:not(.link-pill--disabled):hover::after {
     opacity: 1;
-  }
-
-  /* Pressed while lifted: the visible size is still --scale-active. */
-  .link-pill:not(.link-pill--disabled):hover:active {
-    transform: scale(calc(var(--scale-active) / var(--scale-pill-hover)));
   }
 }
 
@@ -131,7 +127,7 @@
 .link-pill:not(.link-pill--disabled):active {
   transform: scale(var(--scale-active));
   transition:
-    scale var(--dur-hover) var(--ease-out),
+    translate var(--dur-hover) var(--ease-out),
     transform var(--dur-press) var(--ease-out);
 }
 
@@ -144,7 +140,7 @@
   color: var(--color-ink-muted);
 }
 
-/* Accessibility media queries (tokens handle durations, scales and opacity). */
+/* Accessibility media queries (tokens handle durations, lift, scales and opacity). */
 @media (prefers-reduced-motion: reduce) {
   .link-pill,
   .link-pill::after {
