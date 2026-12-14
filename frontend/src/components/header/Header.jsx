@@ -1,4 +1,4 @@
-import logoUrl from '../../assets/brand/logo.jpg';
+import logoUrl from '../../assets/brand/logo-360.webp';
 import LanguageToggle from '../language-toggle/LanguageToggle.jsx';
 import './Header.css';
 

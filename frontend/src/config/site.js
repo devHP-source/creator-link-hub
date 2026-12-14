@@ -1,6 +1,5 @@
 export const site = {
   brandName: 'PauHD Films',
-  author: 'Gideon Paulo Alipio Del Poso',
   bio: 'Vlogs | Gaming | Entertainment | Music | Streamer', // same in every language
   // Search-result snippet (meta description in index.html); English, as the HTML is static.
   description: 'Official links of PauHD Films: YouTube, TikTok, Instagram, Facebook and Discord.',

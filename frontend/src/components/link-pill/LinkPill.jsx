@@ -1,6 +1,5 @@
 import { getIconUrl } from '../../assets/icons/index.js';
 import { useTranslation } from '../../hooks/useTranslation.js';
-import StatusBadge from '../status-badge/StatusBadge.jsx';
 import './LinkPill.css';
 
 function Chevron() {
@@ -25,7 +24,7 @@ function Chevron() {
  * - link: platform.url opens in a new tab;
  * - action: onActivate is set, an enabled button that opens a dialog (Discord);
  * - disabled: an aria-disabled button, so it stays focusable and the badge is announced.
- * badge: a string (shown as a StatusBadge) or a ready element (e.g. a badge skeleton).
+ * badge: a ready element shown instead of the chevron (e.g. a status badge or its skeleton).
  * muted: label and icon in the muted ink (Discord full / coming soon).
  * meta: optional element shown after the label, e.g. the live subscriber count.
  */
@@ -63,9 +62,7 @@ export default function LinkPill({
         )}
         {isLink && <span className="visually-hidden"> {t('linkPill.opensInNewTab')}</span>}
       </span>
-      <span className="link-pill__end">
-        {typeof badge === 'string' ? <StatusBadge>{badge}</StatusBadge> : (badge ?? <Chevron />)}
-      </span>
+      <span className="link-pill__end">{badge ?? <Chevron />}</span>
     </span>
   );
 

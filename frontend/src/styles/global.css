@@ -4,6 +4,7 @@
 
 html {
   background-color: var(--color-black);
+  scroll-padding-bottom: var(--notice-space, 0px);
 }
 
 body {
@@ -38,9 +39,4 @@ body {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-/* --notice-space: set on <html> while the agreement notice covers the bottom of the home page. */
-html {
-  scroll-padding-bottom: var(--notice-space, 0px);
 }

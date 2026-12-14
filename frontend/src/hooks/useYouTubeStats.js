@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ApiError, fetchYouTubeStats } from '../api/client.js';
+import { ApiError, fetchYouTubeStats, isNetworkError } from '../api/client.js';
 import {
+  API_ERROR_RETRY_MS,
   STATS_NO_COUNT_AFTER_MS,
   STATS_REQUEST_TIMEOUT_MS,
   STATS_RETRY_MS,
@@ -29,8 +30,8 @@ function isPageVisible() {
 
 // isEnabled: false until the visitor agrees to the Terms; then 'loading' until the first answer,
 // 'unavailable' after STATS_NO_COUNT_AFTER_MS without one (keeps retrying), 'live' once the server
-// answers. An error status from the server (e.g. 503: nothing usable) drops a shown value; a
-// network error keeps it, as the server may only be restarting.
+// answers. An error status from the server (e.g. 503: nothing usable) drops a shown value and
+// waits API_ERROR_RETRY_MS; a network error keeps it, as the server may only be restarting.
 export function useYouTubeStats(isEnabled) {
   const [stats, setStats] = useState(LOADING);
 
@@ -77,7 +78,8 @@ export function useYouTubeStats(isEnabled) {
           hasLiveValue = false;
           setStats(UNAVAILABLE);
         }
-        scheduleNext(hasLiveValue ? YOUTUBE_POLL_MS : STATS_RETRY_MS);
+        if (!isNetworkError(error)) scheduleNext(API_ERROR_RETRY_MS);
+        else scheduleNext(hasLiveValue ? YOUTUBE_POLL_MS : STATS_RETRY_MS);
       }
     }
 

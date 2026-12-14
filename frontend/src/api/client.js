@@ -8,6 +8,11 @@ export class ApiError extends Error {
   }
 }
 
+// The server never answered (offline, asleep, timed out). Any other error means it did answer.
+export function isNetworkError(error) {
+  return error?.name === 'TypeError' || error?.name === 'TimeoutError';
+}
+
 async function request(path, init) {
   const response = await fetch(`${API_BASE_URL}${path}`, init);
   if (!response.ok) throw new ApiError(response.status);

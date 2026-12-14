@@ -1,6 +1,7 @@
 import { useLayoutEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import logoUrl from '../assets/brand/logo.jpg';
+import sourceLogoUrl from '../assets/brand/logo.jpg';
+import logoUrl from '../assets/brand/logo-360.webp';
 import { QR_CARD_ERROR_CORRECTION, QR_CARD_HAS_LOGO } from '../config/qr.js';
 import { site } from '../config/site.js';
 import { siteUrl } from '../config/siteUrl.js';
@@ -15,7 +16,8 @@ import QrCard from '../components/qr-card/QrCard.jsx';
 import './QrPage.css';
 
 const OVERLAY_ROOT_CLASS = 'qr-overlay-root';
-const cardLogoUrl = QR_CARD_HAS_LOGO ? logoUrl : null;
+const cardLogoUrl = QR_CARD_HAS_LOGO ? logoUrl : null; // shown on the page (same file as the avatar)
+const downloadLogoUrl = QR_CARD_HAS_LOGO ? sourceLogoUrl : null; // full-size source for SVG/PNG files
 
 // "PauHD Films" → "pauhd-films-qr"
 const fileBaseName = `${site.brandName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-qr`;
@@ -43,7 +45,7 @@ function QrDownloads({ code }) {
   async function download(createFile, extension) {
     setHasFailed(false);
     try {
-      saveFile(await createFile(code, cardLogoUrl), `${fileBaseName}.${extension}`);
+      saveFile(await createFile(code, downloadLogoUrl), `${fileBaseName}.${extension}`);
     } catch {
       setHasFailed(true);
     }

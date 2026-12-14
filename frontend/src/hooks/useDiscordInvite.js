@@ -47,10 +47,22 @@ function failureReasonFor(error) {
   return FAILURE_REASON.unavailable;
 }
 
+// Resolves after ms, or as soon as signal aborts, so the caller's loop can end.
 function wait(ms, signal) {
   return new Promise((resolve) => {
+    if (signal.aborted) {
+      resolve();
+      return;
+    }
     const timerId = setTimeout(resolve, ms);
-    signal.addEventListener('abort', () => clearTimeout(timerId), { once: true });
+    signal.addEventListener(
+      'abort',
+      () => {
+        clearTimeout(timerId);
+        resolve();
+      },
+      { once: true },
+    );
   });
 }
 

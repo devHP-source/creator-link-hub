@@ -7,20 +7,13 @@ const FLEXIBLE_MIN_WIDTH_PX = 300; // Turnstile's "flexible" size needs at least
 // Explicitly rendered Cloudflare Turnstile widget (Managed mode is set on the sitekey).
 // It is rendered again when language or resetKey change, and removed on unmount.
 // onError receives a short reason: 'config', 'script', 'timeout' or a Turnstile error code.
-export default function TurnstileWidget({
-  siteKey,
-  language,
-  resetKey = 0,
-  onToken,
-  onError,
-  onExpire,
-}) {
+export default function TurnstileWidget({ siteKey, language, resetKey = 0, onToken, onError }) {
   const containerRef = useRef(null);
-  const callbacksRef = useRef({ onToken, onError, onExpire });
+  const callbacksRef = useRef({ onToken, onError });
 
   // Latest callbacks without re-rendering the widget when their identity changes.
   useLayoutEffect(() => {
-    callbacksRef.current = { onToken, onError, onExpire };
+    callbacksRef.current = { onToken, onError };
   });
 
   useEffect(() => {
@@ -50,7 +43,6 @@ export default function TurnstileWidget({
             reportError(String(code));
             return true; // handled: Turnstile does not throw to the console
           },
-          'expired-callback': () => callbacksRef.current.onExpire?.(),
           'timeout-callback': () => reportError('timeout'),
         });
       })

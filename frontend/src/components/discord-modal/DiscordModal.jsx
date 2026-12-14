@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import logoUrl from '../../assets/brand/logo.jpg';
+import logoUrl from '../../assets/brand/logo-360.webp';
 import { wakeServer } from '../../api/client.js';
 import { ROUTES } from '../../config/routes.js';
 import { useTranslation } from '../../hooks/useTranslation.js';

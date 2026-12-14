@@ -1,4 +1,4 @@
-import logoUrl from '../../assets/brand/logo.jpg';
+import logoUrl from '../../assets/brand/logo-360.webp';
 import BentoTile from '../bento-tile/BentoTile.jsx';
 import LanguageToggle from '../language-toggle/LanguageToggle.jsx';
 import './BrandTile.css';
