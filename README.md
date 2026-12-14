@@ -49,11 +49,14 @@ creator-link-hub/
 ├─ frontend/            Vite + React app (Vercel root directory)
 │  ├─ public/           favicon, apple-touch-icon, robots.txt
 │  ├─ src/
+│  │  ├─ api/           fetch client for the backend
+│  │  ├─ assets/        logo and platform icons
 │  │  ├─ config/        site.js (brand values) and other settings
 │  │  ├─ components/    one folder per component, JSX + CSS
 │  │  ├─ pages/         home, privacy, terms, QR
 │  │  ├─ hooks/         data fetching and UI state
 │  │  ├─ i18n/          English and Italian dictionaries, legal texts
+│  │  ├─ utils/         small helpers (legal text markup, QR files)
 │  │  └─ styles/        design tokens, reset, global styles
 │  ├─ vercel.json       SPA rewrite and security headers (CSP)
 │  └─ vite.config.js
@@ -74,8 +77,9 @@ creator-link-hub/
 | GET | `/api/youtube/latest` | `{ videoId, title, publishedAt, thumbnailPath, stale }` or `{ video: null }` |
 | GET | `/api/youtube/thumbnail/:videoId` | the JPEG thumbnail, only for the current latest video |
 | GET | `/api/discord/status` | `{ status }`: `open`, `full` or `coming_soon` |
-| POST | `/api/discord/verify` | body `{ token }`, returns `{ inviteUrl }`, or `400`/`403` with `{ error }` |
+| POST | `/api/discord/verify` | body `{ token }`, returns `{ inviteUrl }`, or `400`/`403`/`429`/`503` with `{ error }` |
 
+The YouTube GET routes answer `503` when no usable value (at most 24 hours old) is available.
 YouTube data is cached in memory (stats 5 minutes, latest video 10 minutes) and never kept for more
 than 24 hours.
 
