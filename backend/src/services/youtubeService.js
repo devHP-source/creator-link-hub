@@ -185,6 +185,7 @@ export function createYouTubeService({
     if (videoId !== latestId) return { status: THUMBNAIL_STATUS.notFound };
 
     if (thumbnail?.videoId !== latestId) {
+      thumbnail?.resource.clear(); // the old video's image leaves memory now, not after 24 hours
       thumbnail = {
         videoId: latestId,
         resource: createResource('YouTube thumbnail', THUMBNAIL_TTL_MS, () =>

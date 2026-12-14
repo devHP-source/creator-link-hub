@@ -50,5 +50,11 @@ export function createCachedResource({
     return inFlight;
   }
 
-  return { get };
+  // Drops the value now instead of at maxStaleMs, e.g. when it is no longer needed.
+  function clear() {
+    cache.delete(CACHE_KEY);
+    lastFailureAt = null;
+  }
+
+  return { get, clear };
 }

@@ -45,6 +45,7 @@ app.use((req, res) => {
 // Never send stack traces or upstream details to the client.
 app.use((err, req, res, next) => {
   console.error(err);
+  if (res.headersSent) return next(err); // Express closes the connection
   res.status(500).json({ error: 'Internal server error' });
 });
 
